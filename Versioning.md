@@ -9,19 +9,19 @@
 当前发布版本：
 
 ```text
-26.44.52+26.2
+26.45.52+26.2
 ```
 
 上一版本：
 
 ```text
-26.43.52+26.2
+26.44.52+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
-| `44` | 上线以来累计新增的用户可见功能数 |
+| `45` | 上线以来累计新增的用户可见功能数 |
 | `52` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
@@ -29,11 +29,11 @@
 
 ## 版本审计口径
 
-**26.44.52+26.2（已发布）：功能 44**
+**26.45.52+26.2（已发布）：功能 45**
 
-- 30 个控件（新增第 30 个 `OreModelPreview`：自由拖拽 / 自动环绕 / 固定正交）；
+- 30 个控件（含 `OreModelPreview`：自由拖拽 / 自动环绕 / 固定正交，`setChromeVisible` 可隐藏外壳）；
 - 4 个页面布局模板（Top Nav / Sidebar / Single Page / Columns）；
-- 10 项能力：
+- 11 项能力：
   1. 声明式 Scene DSL；
   2. `HiOreHost` 一条式挂载；
   3. 语义主题与内置暗色值表；
@@ -43,12 +43,18 @@
   7. 浮层栈（content/popup/tooltip/toast/modal）；
   8. 8/16/32 图标网格；
   9. 可选 HTML/CSS 输入层；
-  10. 独立前置 mod 分发。
-- 发布基线：`./gradlew check` 308 tests / 0 failures；release workflow completed success。
+  10. 独立前置 mod 分发；
+  11. 模型预览外壳开关（chrome，只提交模型）。
+- 发布基线：`./gradlew check` 312 tests / 0 failures；release workflow completed success。
+
+**26.44.52+26.2（上一版本）：功能 44**
+
+- 30 个控件；4 个页面布局模板；10 项能力，均与上一版相同。
+- 含 `OreModelPreview`，但无 chrome 开关。
 
 **26.43.52+26.2（上一版本）：功能 43**
 
-- 29 个控件；4 个页面布局模板；10 项能力，均与上一版相同。
+- 29 个控件；4 个页面布局模板；10 项能力。
 - 不含 `OreModelPreview`。
 
 **修复：52**
@@ -87,16 +93,16 @@
 示例：
 
 ```text
-26.44.52+26.2   → 修复 3 个问题
-26.44.55+26.2   → 新增 1 个控件
-26.44.56+26.2   → 新增 1 个能力
+26.45.52+26.2   → 修复 3 个问题
+26.45.55+26.2   → 新增 1 个控件
+26.45.56+26.2   → 新增 1 个能力
 ```
 
 ## 展示 mod 命名
 
 Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<short-commit>-<mc>.jar`（`+` 在 commit 前、`-` 在 MC 前，刻意与常规版本号相反）。`<short-commit>` 由构建时 `git rev-parse --short=7 HEAD` 自动生成；`<mc>` 为目标 MC 版本（当前 26.2）。
 
-例如：`HiOreOfficialExample+517e533-26.2.jar`。
+例如：`HiOreOfficialExample+3387f8a-26.2.jar`。
 
 ## 发布同步点
 
@@ -106,6 +112,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.44.52+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.45.52+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。

@@ -13,7 +13,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 - **独立 GUI scale**：不修改原版设置即可按 1/2/3/Auto 渲染。
 - **中文 IME**：输入框由 adapter 托管原版 `EditBox`。
 - **浮层与错误隔离**：Modal、Tooltip、Toast、ContextMenu、PanelFrame；单个控件异常不会中断整帧。
-- **游戏对象**：物品槽、物品网格、流体槽、实体预览、通用 3D 模型预览，全部通过句柄接口隔离原生类型。
+- **游戏对象**：物品槽、物品网格、流体槽、实体预览、通用 3D 模型预览（可选隐藏外壳），全部通过句柄接口隔离原生类型。
 - **两种接入方式**：源码 / Maven，或下载单 jar 独立前置 mod。
 
 ## 运行要求
@@ -30,7 +30,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 两种使用方式
 
-1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.44.52+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
+1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.45.52+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
 2. **源码 / Maven**：克隆仓库，`publishToMavenLocal` 后用 `modImplementation` 依赖 adapter；四个纯 Java 模块通过 POM 传递。
 
 详见 [安装](Installation) 与 [接入](Getting-Started)。
@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.44.52+26.2**
+当前发布版本：**26.45.52+26.2**
 
-上一版本：**26.43.52+26.2**。新版本新增 `OreModelPreview` 3D 模型预览。
+上一版本：**26.44.52+26.2**。新版本为 `OreModelPreview` 增加 `setChromeVisible`：隐藏边框/背景后可只提交模型。
 
 版本号含义见 [版本号规则](Versioning)。
 

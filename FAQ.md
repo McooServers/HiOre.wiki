@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.44.52+26.2.jar`（独立前置 mod）。
+- 给整合包/客户端使用：`hiore-26.45.52+26.2.jar`（独立前置 mod）。
 - 只想看全部控件：`HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，自包含）。
 
 两者不要同时安装。
@@ -72,8 +72,9 @@ OreGuiScale.setOverride(2);
 - `FREE_ORBIT`：左键拖拽 + 滚轮缩放；
 - `AUTO_ORBIT`：不可拖拽，斜上俯视恒速旋转；
 - `FIXED`：不可拖拽/旋转，可设角度与正交投影。
+- `setChromeVisible(false)`：隐藏边框与背景，只提交模型（使用完整 bounds）。
 
-`OreModelPreview` 自 `26.44.52+26.2` 起提供。详见 [游戏对象](Components-Game-Objects)。
+`OreModelPreview` 自 `26.44.52+26.2` 起提供；chrome 开关自 `26.45.52+26.2` 起提供。详见 [游戏对象](Components-Game-Objects)。
 
 ### 为什么业务代码不能写 `0x` 颜色？
 

@@ -61,6 +61,7 @@ preview.setMode(ModelPreviewMode.AUTO_ORBIT);
 preview.setView(0f, 25f);
 preview.setZoom(1f);
 preview.setOrthographic(false);
+preview.setChromeVisible(true);             // false = 隐藏边框/背景，只提交模型
 preview.setPlaceholderText(new LiteralText("模型加载中"));
 ```
 
@@ -73,9 +74,10 @@ preview.setPlaceholderText(new LiteralText("模型加载中"));
 | `FIXED` | 不消费输入 | 角度/zoom/正交投影由 `setView`/`setZoom`/`setOrthographic` 显式设置 |
 
 - 默认尺寸 `SizeToken.MODEL_PREVIEW`（160×160），可用 `style().width/height` 覆盖。
-- 未就绪、未注入 renderer 或 renderer 异常时显示占位块与可选文字，不中断整帧。
+- `setChromeVisible(false)`：WELL、边框与底色全部隐藏，模型使用完整 `bounds()`；未就绪仅显示可选文字；不改变尺寸、输入或三种模式。
+- 未就绪、未注入 renderer 或 renderer 异常时：默认 chrome 显示占位块与可选文字；`chromeVisible=false` 时仅文字；均不中断整帧。
 - `WidgetKey`：`OreModelPreview.KEY`，可注册到 `ComponentRegistry`。
-- `SceneBuilder`：`modelPreview()` 或 `modelPreview(handle)`。
+- `SceneBuilder`：`modelPreview()`、`modelPreview(handle)`、`modelPreview(handle, chromeVisible)`。
 
 adapter 注入：
 
