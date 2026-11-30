@@ -1,0 +1,88 @@
+# 常见问题
+
+### 应该下载哪个 jar？
+
+- 给整合包/客户端使用：`oreui-26.43.51+26.2.jar`（独立前置 mod）。
+- 只想看全部控件：`oreui-testmod-26.43.51+26.2.jar`（Showcase，自包含）。
+
+两者不要同时安装。
+
+### 需要 Fabric API 吗？
+
+需要。运行时依赖 Fabric API `0.161.0+26.2`（或兼容版本）；OreUI 自身不复制 Fabric API。
+
+### 支持 NeoForge / Forge 吗？
+
+不支持；当前只提供 Fabric 26.2 的 adapter。
+
+### 为什么要求 Java 25？
+
+Minecraft 26.2 的运行时基线是 Java 25，HiOre 的 Gradle toolchain 也锁定 25。
+
+### 26.2 为什么没有 mappings？
+
+26.1 起 Minecraft 不再混淆；OreUI 不使用 Yarn/Mojang mappings，直接在 adapter 中引用 26.2 类。
+
+### 为什么是 client-only？
+
+OreUI 是界面库，不修改服务端逻辑。`fabric.mod.json` 的 environment 为 `client`，服务端不会加载 UI 类。
+
+### 可以在自己的 Screen 里只挂一个按钮吗？
+
+可以。最小用法是 `SceneBuilder.create(...).button(...)` + `OreUiHost.mount(this, scene)`；不需要接管整个 Screen 的渲染。
+
+### 重复 mount 会怎样？
+
+同一 Screen 上重复 `mount` 会复用已有 host，不会创建第二棵树。窗口 resize 后 tick 与 remove 钩子自动重绑。
+
+### 如何提前销毁？
+
+保留 `OreUiHost` 引用并调用 `unmount()`；一般只有需要确定性销毁时才需要手动调用。
+
+### 输入框支持中文吗？
+
+支持。`OreTextField` 由 adapter 托管原版 `EditBox`，中文 IME、候选窗、剪贴板、撤销可用。
+
+### 如何切换字体？
+
+```java
+OreFonts.setBodyFamily(OreFonts.Family.DEFAULT);
+OreFonts.setBodyFamily(OreFonts.Family.HARMONY);
+```
+
+下一帧生效，不需要重启。
+
+### 如何改变 GUI 缩放？
+
+```java
+OreGuiScale.setOverride(OreGuiScale.SYNC); // 跟随原版
+OreGuiScale.setOverride(2);
+```
+
+不要在控件里直接读窗口设备像素。
+
+### 可以做自定义图表/绘制吗？
+
+可以，但只能用 `OreSurface.setCustomRender(OreCustomRender)`；不能直接访问 `IRenderContext`。
+
+### 为什么业务代码不能写 `0x` 颜色？
+
+颜色必须走 `ColorRole`；主题值表之外出现裸色值会被 Checkstyle 拦截。这样换主题/状态色不会分叉。
+
+### 是否支持 HTML/CSS？
+
+有可选的声明式输入层，但它只产出同一个 `SceneModel`，不是主路径；HiOre 不以“写 HTML/CSS 文件”为接入方式。
+
+### 性能如何？
+
+- 布局按脏节点重算，不是每帧全树；
+- 稳态 300/1000 叶子节点的布局预算在 0.2/0.5ms 内；
+- 单个控件异常会被隔离，不会拖垮整帧。
+
+### 可以二次分发吗？
+
+可以，遵循 LGPL-3.0-only。发布产物必须携带 `LICENSE` / `NOTICE`；不要打包基岩版提取纹理、未授权字体或其他受限资产。
+
+### 遇到问题怎么反馈？
+
+在 GitHub Issues 提供：Minecraft/Fabric 版本、OreUI 版本、是否使用独立前置 mod、复现步骤、`latest.log` 与截图。涉及视觉问题时请标注具体控件与 GUI scale。

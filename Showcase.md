@@ -1,0 +1,56 @@
+# 演示 mod
+
+OreUI Showcase 是 HiOre 的示例与展示 mod，覆盖全部 29 个控件和页面模板。
+
+## 安装
+
+从 GitHub Releases 下载：
+
+```text
+oreui-testmod-26.43.51+26.2.jar
+```
+
+放入 `mods/`。它是**自包含**的：内部已经包含 `oreui-adapter-262` 与 `core/layout/theme/components`，不需要再单独安装 OreUI 前置 mod。
+
+> 不要同时安装 `oreui-26.43.51+26.2.jar` 和 demo jar；两者使用相同 mod id，会触发重复 mod 错误。
+
+## 打开
+
+- 启动客户端，标题界面会自动打开 Showcase。
+- 按 `Esc` 返回标题界面。
+- 在标题界面按 `F8` 可重新打开。
+- Showcase 中可翻页、切换标签、打开弹窗/右键菜单，操作与真实控件一致。
+
+## 13 页内容
+
+1. 基础原子
+2. 表单控件
+3. 反馈与状态
+4. 导航
+5. 滚动与浮层
+6. 复合控件
+7. 物品/网格
+8. 实体预览
+9. Modal
+10. 水平 TabView
+11. 垂直 TabView
+12. 页面布局模板（Top Nav / Sidebar / Single Page / Columns）
+13. 图标网格 8/16/32
+
+## 从源码运行
+
+```bash
+./gradlew :oreui-testmod:runClient
+```
+
+开发用属性：
+
+```bash
+-PoruiScene=true        # 启动时打开 SceneDemo
+-PoruiResizeTest        # 窗口 resize → 关闭 → 重开 smoke
+-PoruiDualHost          # 双宿主 smoke
+-PoruiPages             # 逐页截图
+-PoruiGuiScale=2        # 独立 GUI scale
+```
+
+Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接入请依赖 `oreui-adapter-262` 与公开 components API。
