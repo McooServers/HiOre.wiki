@@ -1,6 +1,6 @@
 # 基础控件
 
-本页覆盖 13 个原子/表单控件。所有示例都使用 `SceneBuilder`；完整代码可在 Showcase 与 `OreSceneDemoScreen` 中看到。
+本页覆盖 13 个原子/表单控件。所有示例都使用 `SceneBuilder`；完整代码可在 Showcase 与 `HiOreSceneDemoScreen` 中看到。
 
 ## 文本与装饰
 
@@ -118,7 +118,7 @@
 
 - `InputValidation`：`TEXT`、`INT`、`FLOAT`、`SEARCH`。
 - 输入后端由 adapter 托管原版 `EditBox`，支持中文 IME、选区、剪贴板、撤销。
-- 只会绘制 OreUI 外观；不要自行创建原版输入框绕过主题。
+- 只会绘制 HiOre 外观；不要自行创建原版输入框绕过主题。
 
 ### OreSpinner
 

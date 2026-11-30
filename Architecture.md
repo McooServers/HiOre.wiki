@@ -4,38 +4,38 @@ HiOre 按职责拆成七个模块，依赖方向严格单向。
 
 | 模块 | 职责 |
 | :--- | :--- |
-| `oreui-core` | 纯 Java 基元：矩形、Insets、颜色、缓动、文本几何、像素吸附、对象池 |
-| `oreui-layout` | vendored taffy 桥接、LayoutNode 树、脏标记、两趟布局、ViewportClamp |
-| `oreui-theme` | 语义 Token、`OreTheme` 实例、状态矩阵、内置暗色值表 |
-| `oreui-components` | 29 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
-| `oreui-adapter-262` | 唯一引用 Minecraft/Fabric 的模块：渲染、字体、资源、声音、输入、Screen 宿主 |
-| `oreui-testmod` | 开发/发布用 Showcase 示例 |
-| `oreui-consumer-test` | 只依赖公开 API 的编译期消费方 |
+| `hiore-core` | 纯 Java 基元：矩形、Insets、颜色、缓动、文本几何、像素吸附、对象池 |
+| `hiore-layout` | vendored taffy 桥接、LayoutNode 树、脏标记、两趟布局、ViewportClamp |
+| `hiore-theme` | 语义 Token、`OreTheme` 实例、状态矩阵、内置暗色值表 |
+| `hiore-components` | 29 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
+| `hiore-adapter-262` | 唯一引用 Minecraft/Fabric 的模块：渲染、字体、资源、声音、输入、Screen 宿主 |
+| `hiore-official-example` | 开发/发布用 Showcase 示例 |
+| `hiore-consumer-test` | 只依赖公开 API 的编译期消费方 |
 
 ## 依赖方向
 
 ```text
-oreui-core  ←  oreui-layout  ←  oreui-components
+hiore-core  ←  hiore-layout  ←  hiore-components
      ↑            ↑                  ↑
-     └── oreui-theme ─────────────────┘
+     └── hiore-theme ─────────────────┘
 
-oreui-adapter-262  →  oreui-components
-oreui-testmod / oreui-consumer-test  →  公开 API
+hiore-adapter-262  →  hiore-components
+hiore-official-example / hiore-consumer-test  →  公开 API
 ```
 
 - `core/layout/theme/components` 不 import `net.minecraft`、`com.mojang`、`net.fabricmc`。
-- 只有 `oreui-adapter-262` 可以接触 MC 26.2。
+- 只有 `hiore-adapter-262` 可以接触 MC 26.2。
 - 纯 Java 模块可以单独用于布局/主题/场景构建，不要求启动游戏。
 
 ## 公开 API 分层
 
 | 包 | 用途 |
 | :--- | :--- |
-| `dev.oreui.api` | 零依赖基础契约：`OreUI`、`OreScene`、`OreCanvas`、`SceneSize` |
-| `dev.oreui.components.scene` | `SceneBuilder` / `SceneModel` / `SceneInstance` |
-| `dev.oreui.components.layout` | `PageLayout` 四种页面模板 |
-| `dev.oreui.components.render` | `OreCustomRender` / `CustomRenderContext` 逃生舱 |
-| `dev.oreui.adapter262` | 26.2 宿主 API：`OreUiHost`、`OreFonts`、`OreGuiScale`、句柄实现 |
+| `dev.hiore.api` | 零依赖基础契约：`HiOre`、`OreScene`、`OreCanvas`、`SceneSize` |
+| `dev.hiore.components.scene` | `SceneBuilder` / `SceneModel` / `SceneInstance` |
+| `dev.hiore.components.layout` | `PageLayout` 四种页面模板 |
+| `dev.hiore.components.render` | `OreCustomRender` / `CustomRenderContext` 逃生舱 |
+| `dev.hiore.adapter262` | 26.2 宿主 API：`HiOreHost`、`OreFonts`、`OreGuiScale`、句柄实现 |
 
 `SceneModel` 可以在没有 Minecraft 的环境里构建；真正实例化时才需要 `ComponentContext`。
 
@@ -52,7 +52,7 @@ input → update(dt) → layout（仅脏节点） → extract（提交渲染状�
 
 ## 宿主生命周期
 
-`OreUiHost.mount(screen, scene)`：
+`HiOreHost.mount(screen, scene)`：
 
 1. 按 Screen identity 去重；
 2. 在 `Screen.init` 时挂载；

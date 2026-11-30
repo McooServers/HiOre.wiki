@@ -2,14 +2,14 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`oreui-26.43.51+26.2.jar`（独立前置 mod）。
-- 只想看全部控件：`oreui-testmod-26.43.51+26.2.jar`（Showcase，自包含）。
+- 给整合包/客户端使用：`hiore-26.43.52+26.2.jar`（独立前置 mod）。
+- 只想看全部控件：`HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，自包含）。
 
 两者不要同时安装。
 
 ### 需要 Fabric API 吗？
 
-需要。运行时依赖 Fabric API `0.161.0+26.2`（或兼容版本）；OreUI 自身不复制 Fabric API。
+需要。运行时依赖 Fabric API `0.161.0+26.2`（或兼容版本）；HiOre 自身不复制 Fabric API。
 
 ### 支持 NeoForge / Forge 吗？
 
@@ -21,15 +21,15 @@ Minecraft 26.2 的运行时基线是 Java 25，HiOre 的 Gradle toolchain 也锁
 
 ### 26.2 为什么没有 mappings？
 
-26.1 起 Minecraft 不再混淆；OreUI 不使用 Yarn/Mojang mappings，直接在 adapter 中引用 26.2 类。
+26.1 起 Minecraft 不再混淆；HiOre 不使用 Yarn/Mojang mappings，直接在 adapter 中引用 26.2 类。
 
 ### 为什么是 client-only？
 
-OreUI 是界面库，不修改服务端逻辑。`fabric.mod.json` 的 environment 为 `client`，服务端不会加载 UI 类。
+HiOre 是界面库，不修改服务端逻辑。`fabric.mod.json` 的 environment 为 `client`，服务端不会加载 UI 类。
 
 ### 可以在自己的 Screen 里只挂一个按钮吗？
 
-可以。最小用法是 `SceneBuilder.create(...).button(...)` + `OreUiHost.mount(this, scene)`；不需要接管整个 Screen 的渲染。
+可以。最小用法是 `SceneBuilder.create(...).button(...)` + `HiOreHost.mount(this, scene)`；不需要接管整个 Screen 的渲染。
 
 ### 重复 mount 会怎样？
 
@@ -37,7 +37,7 @@ OreUI 是界面库，不修改服务端逻辑。`fabric.mod.json` 的 environmen
 
 ### 如何提前销毁？
 
-保留 `OreUiHost` 引用并调用 `unmount()`；一般只有需要确定性销毁时才需要手动调用。
+保留 `HiOreHost` 引用并调用 `unmount()`；一般只有需要确定性销毁时才需要手动调用。
 
 ### 输入框支持中文吗？
 
@@ -85,4 +85,4 @@ OreGuiScale.setOverride(2);
 
 ### 遇到问题怎么反馈？
 
-在 GitHub Issues 提供：Minecraft/Fabric 版本、OreUI 版本、是否使用独立前置 mod、复现步骤、`latest.log` 与截图。涉及视觉问题时请标注具体控件与 GUI scale。
+在 GitHub Issues 提供：Minecraft/Fabric 版本、HiOre 版本、是否使用独立前置 mod、复现步骤、`latest.log` 与截图。涉及视觉问题时请标注具体控件与 GUI scale。

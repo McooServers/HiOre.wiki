@@ -1,24 +1,24 @@
 # 快速开始
 
-以下示例假设你已经在开发环境中依赖 `oreui-adapter-262`（见 [安装](Installation)）。
+以下示例假设你已经在开发环境中依赖 `hiore-adapter-262`（见 [安装](Installation)）。
 
 ## 最小可用界面
 
 ```java
-import dev.oreui.adapter262.OreUiHost;
-import dev.oreui.api.SceneSize;
-import dev.oreui.components.ControlSize;
-import dev.oreui.components.scene.SceneBuilder;
-import dev.oreui.components.scene.SceneModel;
-import dev.oreui.theme.ButtonVariant;
+import dev.hiore.adapter262.HiOreHost;
+import dev.hiore.api.SceneSize;
+import dev.hiore.components.ControlSize;
+import dev.hiore.components.scene.SceneBuilder;
+import dev.hiore.components.scene.SceneModel;
+import dev.hiore.theme.ButtonVariant;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class MyScreen extends Screen {
-    private OreUiHost host;
+    private HiOreHost host;
 
     public MyScreen() {
-        super(Component.literal("My OreUI screen"));
+        super(Component.literal("My HiOre screen"));
     }
 
     @Override
@@ -26,12 +26,12 @@ public final class MyScreen extends Screen {
         if (host != null) {
             return;
         }
-        host = OreUiHost.mount(this, scene());
+        host = HiOreHost.mount(this, scene());
     }
 
     private static SceneModel scene() {
         return SceneBuilder.create(SceneSize.MEDIUM)
-                .label("Hello OreUI")
+                .label("Hello HiOre")
                 .button("Save", ButtonVariant.PRIMARY, ControlSize.MD, () -> {
                     // 业务回调
                 })
@@ -48,7 +48,7 @@ public final class MyScreen extends Screen {
 }
 ```
 
-`OreUiHost.mount` 完成以下工作：
+`HiOreHost.mount` 完成以下工作：
 
 - 创建平台实现（渲染、文本、资源、输入、声音、剪贴板、Keybind、时间源）；
 - 创建 `SceneInstance` 与 `ComponentTree`；
@@ -90,7 +90,7 @@ SceneBuilder.create(SizeToken.MODAL_W_MD, SizeToken.MODAL_H_MD)
 ## 运行演示
 
 ```bash
-./gradlew :oreui-testmod:runClient
+./gradlew :hiore-official-example:runClient
 ```
 
 标题界面默认打开 Showcase；`F8` 重新打开，`Esc` 返回标题。也可以安装 Releases 中的自包含 demo jar 直接查看。

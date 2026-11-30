@@ -42,7 +42,7 @@
 
 ## PageLayout 模板
 
-`dev.oreui.components.layout.PageLayout` 是**组合工厂**，不是第 30 个控件，也不新增渲染路径。
+`dev.hiore.components.layout.PageLayout` 是**组合工厂**，不是第 30 个控件，也不新增渲染路径。
 
 | 模板 | 结构 |
 | :--- | :--- |

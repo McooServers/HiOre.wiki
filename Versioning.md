@@ -9,14 +9,14 @@
 当前首发版本：
 
 ```text
-26.43.51+26.2
+26.43.52+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
 | `43` | 上线以来累计新增的用户可见功能数 |
-| `51` | 上线以来累计修复的问题数 |
+| `52` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
 中间两位累计计数，不随每次发布重置。
@@ -29,7 +29,7 @@
 - 4 个页面布局模板（Top Nav / Sidebar / Single Page / Columns）；
 - 10 项能力：
   1. 声明式 Scene DSL；
-  2. `OreUiHost` 一条式挂载；
+  2. `HiOreHost` 一条式挂载；
   3. 语义主题与内置暗色值表；
   4. 字体打包与热切换；
   5. 独立 GUI scale；
@@ -39,7 +39,7 @@
   9. 可选 HTML/CSS 输入层；
   10. 独立前置 mod 分发。
 
-**修复：51**
+**修复：52**
 
 按问题统计册 / Phase 条目累计（每个条目可能包含多个文件改动）：
 
@@ -60,7 +60,8 @@
 | Phase 36（滚动条拖动） | 1 |
 | Phase 39（OreTabs 悬停） | 1 |
 | Phase 40（宿主卸载重绑） | 1 |
-| **合计** | **51** |
+| 品牌 / mod id 迁移（oreui → hiore） | 1 |
+| **合计** | **52** |
 
 ## 递增规则
 
@@ -74,20 +75,26 @@
 示例：
 
 ```text
-26.43.51+26.2   → 修复 3 个问题
-26.43.54+26.2   → 新增 1 个控件
-26.44.54+26.2   → 移植到 27.1
-27.45.54+27.1
+26.43.52+26.2   → 修复 3 个问题
+26.43.55+26.2   → 新增 1 个控件
+26.44.55+26.2   → 移植到 27.1
+27.45.55+27.1
 ```
+
+## 展示 mod 命名
+
+Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<short-commit>-<mc>.jar`（`+` 在 commit 前、`-` 在 MC 前，刻意与常规版本号相反）。`<short-commit>` 由构建时 `git rev-parse --short=7 HEAD` 自动生成；`<mc>` 为目标 MC 版本（当前 26.2）。
+
+例如：`HiOreOfficialExample+86ab2a4-26.2.jar`。
 
 ## 发布同步点
 
 发布时必须同时更新：
 
 - `gradle.properties` 的 `mod_version`；
-- `dev.oreui.api.OreUI.VERSION`；
+- `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：`v26.43.51+26.2`。
+- Git tag：`v26.43.52+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。

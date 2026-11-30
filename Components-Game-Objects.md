@@ -58,7 +58,7 @@ slot.setItem(new Fabric26ItemHandle(new ItemStack(Items.DIAMOND, 16)));
 | `IFluidHandle` | `Fabric26FluidHandle` | 流体纹理 + tint |
 | `IEntityHandle` | `Fabric26EntityHandle` | `Entity` |
 
-`oreui-components` 只面向这些接口；纯 Java 测试/预览可使用 `SceneItems.item(...)` / `SceneItems.fluid()`。
+`hiore-components` 只面向这些接口；纯 Java 测试/预览可使用 `SceneItems.item(...)` / `SceneItems.fluid()`。
 
 ## 渲染约束
 

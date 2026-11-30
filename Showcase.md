@@ -1,18 +1,18 @@
 # 演示 mod
 
-OreUI Showcase 是 HiOre 的示例与展示 mod，覆盖全部 29 个控件和页面模板。
+HiOre Official Example 是 HiOre 的示例与展示 mod，覆盖全部 29 个控件和页面模板。
 
 ## 安装
 
 从 GitHub Releases 下载：
 
 ```text
-oreui-testmod-26.43.51+26.2.jar
+HiOreOfficialExample+<short-commit>-26.2.jar
 ```
 
-放入 `mods/`。它是**自包含**的：内部已经包含 `oreui-adapter-262` 与 `core/layout/theme/components`，不需要再单独安装 OreUI 前置 mod。
+放入 `mods/`。它是**自包含**的：内部已经包含 `hiore-adapter-262` 与 `core/layout/theme/components`，不需要再单独安装 HiOre 前置 mod。
 
-> 不要同时安装 `oreui-26.43.51+26.2.jar` 和 demo jar；两者使用相同 mod id，会触发重复 mod 错误。
+> 不要同时安装 `hiore-26.43.52+26.2.jar` 和 demo jar；两者使用相同 mod id，会触发重复 mod 错误。
 
 ## 打开
 
@@ -40,17 +40,17 @@ oreui-testmod-26.43.51+26.2.jar
 ## 从源码运行
 
 ```bash
-./gradlew :oreui-testmod:runClient
+./gradlew :hiore-official-example:runClient
 ```
 
 开发用属性：
 
 ```bash
--PoruiScene=true        # 启动时打开 SceneDemo
--PoruiResizeTest        # 窗口 resize → 关闭 → 重开 smoke
--PoruiDualHost          # 双宿主 smoke
--PoruiPages             # 逐页截图
--PoruiGuiScale=2        # 独立 GUI scale
+-PhioreScene=true        # 启动时打开 SceneDemo
+-PhioreResizeTest        # 窗口 resize → 关闭 → 重开 smoke
+-PhioreDualHost          # 双宿主 smoke
+-PhiorePages             # 逐页截图
+-PhioreGuiScale=2        # 独立 GUI scale
 ```
 
-Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接入请依赖 `oreui-adapter-262` 与公开 components API。
+Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接入请依赖 `hiore-adapter-262` 与公开 components API。

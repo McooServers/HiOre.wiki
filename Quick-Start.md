@@ -2,7 +2,7 @@
 
 ## 1. 选择接入方式
 
-- 只运行、不开发：下载 Releases 的 `oreui-26.43.51+26.2.jar`，放入 `mods/`。
+- 只运行、不开发：下载 Releases 的 `hiore-26.43.52+26.2.jar`，放入 `mods/`。
 - 开发模组：使用 Maven local 或源码依赖 adapter。
 
 完整步骤见 [安装](Installation)。
@@ -10,12 +10,12 @@
 ## 2. 在 Screen 中挂载
 
 ```java
-private OreUiHost host;
+private HiOreHost host;
 
 @Override
 protected void init() {
     if (host == null) {
-        host = OreUiHost.mount(this, buildScene());
+        host = HiOreHost.mount(this, buildScene());
     }
 }
 ```
@@ -29,7 +29,7 @@ private static SceneModel buildScene() {
     return SceneBuilder.create(SceneSize.LARGE)
             .padding(Space.SM)
             .gap(Space.XS)
-            .label("OreUI settings")
+            .label("HiOre settings")
             .divider(Orientation.HORIZONTAL)
             .button("Apply", ButtonVariant.PRIMARY, ControlSize.MD, () -> {})
             .button("Reset", ButtonVariant.SECONDARY, ControlSize.MD, () -> {})
@@ -53,7 +53,7 @@ private static SceneModel buildScene() {
 ## 5. 运行
 
 ```bash
-./gradlew :oreui-testmod:runClient
+./gradlew :hiore-official-example:runClient
 ```
 
 Showcase 中可逐页查看所有控件；`F8` 从标题界面重新打开。

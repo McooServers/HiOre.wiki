@@ -62,9 +62,9 @@ OreGuiScale.setOverride(OreGuiScale.SYNC); // 跟随原版
 OreGuiScale.setOverride(2);                // 固定为 2
 ```
 
-- `SYNC`（0）跟随原版 GUI scale；`1..N` 为 OreUI 独立 scale。
-- `OreGuiScale.width()/height()` 给出 OreUI 视口；输入坐标用 `toOreX/toOreY`。
-- 不要直接读窗口设备像素；控件统一走 OreUI 视口。
+- `SYNC`（0）跟随原版 GUI scale；`1..N` 为 HiOre 独立 scale。
+- `OreGuiScale.width()/height()` 给出 HiOre 视口；输入坐标用 `toOreX/toOreY`。
+- 不要直接读窗口设备像素；控件统一走 HiOre 视口。
 - 修改 scale 后不要在渲染中立即重建布局；让下一帧的脏标记处理。
 
 ## 性能与一致性
