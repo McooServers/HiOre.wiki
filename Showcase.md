@@ -12,7 +12,7 @@ HiOreOfficialExample+<short-commit>-26.2.jar
 
 放入 `mods/`。它是**自包含**的：内部已经包含 `hiore-adapter-262` 与 `core/layout/theme/components`，不需要再单独安装 HiOre 前置 mod。
 
-> 不要同时安装 `hiore-26.43.52+26.2.jar` 和 demo jar；两者使用相同 mod id，会触发重复 mod 错误。
+> 不要同时安装 `hiore-26.44.52+26.2.jar` 和 demo jar；两者使用相同 mod id，会触发重复 mod 错误。
 
 ## 打开
 
