@@ -50,6 +50,49 @@ slot.setItem(new Fabric26ItemHandle(new ItemStack(Items.DIAMOND, 16)));
 - 直接构造：`setEntity(handle)`、`setView(yaw, pitch)`。
 - 支持左键拖拽旋转（阻尼 0.15）；`isDragging()` 可查询状态。
 
+## OreModelPreview
+
+通用 3D 模型预览。HiOre 不解析 `.bbmodel`、不持有原生模型类型；模型解析、纹理与自定义 PIP 由使用方 adapter 注入。
+
+```java
+OreModelPreview preview = new OreModelPreview(context);
+preview.setModel(myHandle);                 // 实现 IModelPreviewHandle
+preview.setMode(ModelPreviewMode.AUTO_ORBIT);
+preview.setView(0f, 25f);
+preview.setZoom(1f);
+preview.setOrthographic(false);
+preview.setPlaceholderText(new LiteralText("模型加载中"));
+```
+
+三种互斥模式：
+
+| 模式 | 交互 | 说明 |
+| :--- | :--- | :--- |
+| `FREE_ORBIT` | 左键拖拽 + 滚轮 | yaw 自由旋转，pitch 夹在 ±89°；zoom 0.5..2.0；释放后阻尼 |
+| `AUTO_ORBIT` | 不消费输入 | 固定斜上俯视 25°，yaw 按 `MODEL_ORBIT_PERIOD`（12s/圈）恒速旋转 |
+| `FIXED` | 不消费输入 | 角度/zoom/正交投影由 `setView`/`setZoom`/`setOrthographic` 显式设置 |
+
+- 默认尺寸 `SizeToken.MODEL_PREVIEW`（160×160），可用 `style().width/height` 覆盖。
+- 未就绪、未注入 renderer 或 renderer 异常时显示占位块与可选文字，不中断整帧。
+- `WidgetKey`：`OreModelPreview.KEY`，可注册到 `ComponentRegistry`。
+- `SceneBuilder`：`modelPreview()` 或 `modelPreview(handle)`。
+
+adapter 注入：
+
+```java
+public final class MyModelRenderer implements IModelPreviewRenderer {
+    @Override
+    public void submit(IModelPreviewHandle handle, GuiGraphicsExtractor extractor,
+                       Rect2f rect, float yaw, float pitch, float zoom,
+                       boolean orthographic, float partialTick) {
+        // 解析自己的模型格式、建纹理、提交自定义 PIP
+        // OreGuiRenderState.addPictureInPicture(extractor, state) 可复用
+    }
+}
+
+HiOreHost.mount(screen, scene, new MyModelRenderer());
+```
+
 ## 句柄类型
 
 | 接口 | adapter 实现 | 原生对象 |
@@ -57,11 +100,13 @@ slot.setItem(new Fabric26ItemHandle(new ItemStack(Items.DIAMOND, 16)));
 | `IItemHandle` | `Fabric26ItemHandle` | `ItemStack` |
 | `IFluidHandle` | `Fabric26FluidHandle` | 流体纹理 + tint |
 | `IEntityHandle` | `Fabric26EntityHandle` | `Entity` |
+| `IModelPreviewHandle` | 使用方实现 | 模型缓存 key + ready 状态 |
 
 `hiore-components` 只面向这些接口；纯 Java 测试/预览可使用 `SceneItems.item(...)` / `SceneItems.fluid()`。
 
 ## 渲染约束
 
 - 游戏对象在 GUI 内渲染，必须使用 adapter 的 PIP/pose 规则。
-- 物品/实体每帧由 `Fabric26GameObjectRenderer.bind(extractor)` 绑定当前提取器。
+- 物品/实体/模型每帧由 `Fabric26GameObjectRenderer.bind(extractor)` 绑定当前提取器；模型额外经 `IModelPreviewRenderer` 转发 `partialTick`。
+- 自定义 PIP 使用 `OreGuiRenderState`；反射访问限制在 adapter 内，业务层不直接读 `GuiGraphicsExtractor` 私有字段。
 - 不要在业务层直接访问 `Minecraft` 的渲染器或设置全局状态。

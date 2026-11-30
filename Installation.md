@@ -49,7 +49,9 @@ dependencies {
 Releases 中同时提供：
 
 - **`hiore-26.43.52+26.2.jar`**：独立前置 mod。
-- **`HiOreOfficialExample+<short-commit>-26.2.jar`**：HiOre Official Example，自包含 adapter 与四个模块，打开后可直接浏览 13 页、29 个控件。
+- **`HiOreOfficialExample+<short-commit>-26.2.jar`**：HiOre Official Example，自包含 adapter 与四个模块，打开后可直接浏览 14 页、30 个控件。
+
+> `OreModelPreview`（3D 模型预览）属于下一版本 `26.44.52+26.2`；在 Releases 出现该版本前，请按源码方式构建。
 
 演示 mod 只用于展示与验收，不是运行时前置。**不要和独立前置 mod 同时安装**：两者使用相同的 mod id，Fabric 会报告重复 mod。
 

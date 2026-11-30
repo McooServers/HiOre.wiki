@@ -7,7 +7,7 @@ HiOre 按职责拆成七个模块，依赖方向严格单向。
 | `hiore-core` | 纯 Java 基元：矩形、Insets、颜色、缓动、文本几何、像素吸附、对象池 |
 | `hiore-layout` | vendored taffy 桥接、LayoutNode 树、脏标记、两趟布局、ViewportClamp |
 | `hiore-theme` | 语义 Token、`OreTheme` 实例、状态矩阵、内置暗色值表 |
-| `hiore-components` | 29 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
+| `hiore-components` | 30 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
 | `hiore-adapter-262` | 唯一引用 Minecraft/Fabric 的模块：渲染、字体、资源、声音、输入、Screen 宿主 |
 | `hiore-official-example` | 开发/发布用 Showcase 示例 |
 | `hiore-consumer-test` | 只依赖公开 API 的编译期消费方 |
@@ -35,7 +35,7 @@ hiore-official-example / hiore-consumer-test  →  公开 API
 | `dev.hiore.components.scene` | `SceneBuilder` / `SceneModel` / `SceneInstance` |
 | `dev.hiore.components.layout` | `PageLayout` 四种页面模板 |
 | `dev.hiore.components.render` | `OreCustomRender` / `CustomRenderContext` 逃生舱 |
-| `dev.hiore.adapter262` | 26.2 宿主 API：`HiOreHost`、`OreFonts`、`OreGuiScale`、句柄实现 |
+| `dev.hiore.adapter262` | 26.2 宿主 API：`HiOreHost`、`OreFonts`、`OreGuiScale`、句柄实现；模型预览由 `IModelPreviewRenderer` 注入，`OreGuiRenderState` 暴露自定义 PIP 状态 |
 
 `SceneModel` 可以在没有 Minecraft 的环境里构建；真正实例化时才需要 `ComponentContext`。
 

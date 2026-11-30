@@ -1,6 +1,6 @@
 # 演示 mod
 
-HiOre Official Example 是 HiOre 的示例与展示 mod，覆盖全部 29 个控件和页面模板。
+HiOre Official Example 是 HiOre 的示例与展示 mod，覆盖全部 30 个控件和页面模板。
 
 ## 安装
 
@@ -21,7 +21,7 @@ HiOreOfficialExample+<short-commit>-26.2.jar
 - 在标题界面按 `F8` 可重新打开。
 - Showcase 中可翻页、切换标签、打开弹窗/右键菜单，操作与真实控件一致。
 
-## 13 页内容
+## 14 页内容
 
 1. 基础原子
 2. 表单控件
@@ -36,6 +36,7 @@ HiOreOfficialExample+<short-commit>-26.2.jar
 11. 垂直 TabView
 12. 页面布局模板（Top Nav / Sidebar / Single Page / Columns）
 13. 图标网格 8/16/32
+14. 3D 模型预览（自由拖拽 / 自动环绕 / 固定正交）
 
 ## 从源码运行
 

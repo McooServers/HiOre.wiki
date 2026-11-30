@@ -65,6 +65,16 @@ OreGuiScale.setOverride(2);
 
 可以，但只能用 `OreSurface.setCustomRender(OreCustomRender)`；不能直接访问 `IRenderContext`。
 
+### 如何预览自定义 3D 模型（如 `.bbmodel`）？
+
+使用 `OreModelPreview`，但模型解析与 PIP 提交由你的 adapter 实现 `IModelPreviewRenderer`，并通过 `HiOreHost.mount(screen, scene, renderer)` 注入。HiOre 只提供控件、布局、输入、占位与 PIP 提交点，不包含 `.bbmodel` 解析器。
+
+- `FREE_ORBIT`：左键拖拽 + 滚轮缩放；
+- `AUTO_ORBIT`：不可拖拽，斜上俯视恒速旋转；
+- `FIXED`：不可拖拽/旋转，可设角度与正交投影。
+
+`OreModelPreview` 属于下一版本 `26.44.52+26.2`；发布前请从源码构建。详见 [游戏对象](Components-Game-Objects)。
+
 ### 为什么业务代码不能写 `0x` 颜色？
 
 颜色必须走 `ColorRole`；主题值表之外出现裸色值会被 Checkstyle 拦截。这样换主题/状态色不会分叉。

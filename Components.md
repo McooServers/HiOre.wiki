@@ -1,6 +1,8 @@
 # 组件总览
 
-HiOre 共 **29 个控件**（v1 20 + v2 9）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
+HiOre 共 **30 个控件**（v1 20 + v2 10）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
+
+> `OreModelPreview` 属于源码下一版本 **26.44.52+26.2**；已发布 `26.43.52+26.2` 为 29 个控件。
 
 ## 基础原子与表单（13）
 
@@ -55,7 +57,7 @@ HiOre 共 **29 个控件**（v1 20 + v2 9）。全部通过 `SceneBuilder` 可�
 
 详见 [浮层与反馈](Components-Overlays)。
 
-## 游戏对象（4）
+## 游戏对象（5）
 
 | 控件 | SceneBuilder | 说明 |
 | :--- | :--- | :--- |
@@ -63,6 +65,7 @@ HiOre 共 **29 个控件**（v1 20 + v2 9）。全部通过 `SceneBuilder` 可�
 | `OreItemGrid` | `itemGrid(columns, counts...)` | 物品网格 |
 | `OreFluidSlot` | `fluidSlot(level)` | 流体槽、刻度 |
 | `OreEntityPreview` | `entityPreview()` | PIP 实体预览与拖拽旋转 |
+| `OreModelPreview` | `modelPreview(handle?)` | 通用 3D 模型预览：自由拖拽 / 自动环绕 / 固定正交 |
 
 详见 [游戏对象](Components-Game-Objects)。
 

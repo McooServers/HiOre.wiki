@@ -6,14 +6,14 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 能做什么
 
-- **29 个控件**：按钮、开关、滑块、输入框、标签页、滚动容器、模态框、物品槽、实体预览等。
+- **30 个控件**：按钮、开关、滑块、输入框、标签页、滚动容器、模态框、物品槽、实体预览、3D 模型预览等。
 - **声明式 Scene DSL**：`SceneBuilder` 用 Token 和回调描述整个界面，`HiOreHost.mount(screen, scene)` 一次挂载。
 - **页面布局模板**：Top Nav、Sidebar、Single Page、Columns。
 - **主题与字体**：语义 Token、内置暗色主题、`Minecraft Ten` / `HarmonyOS Sans` 热切换。
 - **独立 GUI scale**：不修改原版设置即可按 1/2/3/Auto 渲染。
 - **中文 IME**：输入框由 adapter 托管原版 `EditBox`。
 - **浮层与错误隔离**：Modal、Tooltip、Toast、ContextMenu、PanelFrame；单个控件异常不会中断整帧。
-- **游戏对象**：物品槽、物品网格、流体槽、实体预览，全部通过句柄接口隔离原生类型。
+- **游戏对象**：物品槽、物品网格、流体槽、实体预览、通用 3D 模型预览，全部通过句柄接口隔离原生类型。
 - **两种接入方式**：源码 / Maven，或下载单 jar 独立前置 mod。
 
 ## 运行要求
@@ -54,7 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-**26.43.52+26.2**
+当前发布版本：**26.43.52+26.2**
+
+源码下一版本：**26.44.52+26.2**（新增 `OreModelPreview` 3D 模型预览，尚未发布时请从源码构建）。
 
 版本号含义见 [版本号规则](Versioning)。
 
