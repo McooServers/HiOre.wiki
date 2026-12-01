@@ -9,27 +9,27 @@
 当前发布版本：
 
 ```text
-26.45.52+26.2
+26.45.53+26.2
 ```
 
 上一版本：
 
 ```text
-26.44.52+26.2
+26.45.52+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
 | `45` | 上线以来累计新增的用户可见功能数 |
-| `52` | 上线以来累计修复的问题数 |
+| `53` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
 中间两位累计计数，不随每次发布重置。
 
 ## 版本审计口径
 
-**26.45.52+26.2（已发布）：功能 45**
+**26.45.53+26.2（已发布）：功能 45 / 修复 53**
 
 - 30 个控件（含 `OreModelPreview`：自由拖拽 / 自动环绕 / 固定正交，`setChromeVisible` 可隐藏外壳）；
 - 4 个页面布局模板（Top Nav / Sidebar / Single Page / Columns）；
@@ -47,17 +47,17 @@
   11. 模型预览外壳开关（chrome，只提交模型）。
 - 发布基线：`./gradlew check` 312 tests / 0 failures；release workflow completed success。
 
-**26.44.52+26.2（上一版本）：功能 44**
+**26.44.52+26.2（更早）：功能 44**
 
 - 30 个控件；4 个页面布局模板；10 项能力，均与上一版相同。
 - 含 `OreModelPreview`，但无 chrome 开关。
 
-**26.43.52+26.2（上一版本）：功能 43**
+**26.43.52+26.2（更早）：功能 43**
 
 - 29 个控件；4 个页面布局模板；10 项能力。
 - 不含 `OreModelPreview`。
 
-**修复：52**
+**修复：53**
 
 按问题统计册 / Phase 条目累计（每个条目可能包含多个文件改动）：
 
@@ -78,8 +78,9 @@
 | Phase 36（滚动条拖动） | 1 |
 | Phase 39（OreTabs 悬停） | 1 |
 | Phase 40（宿主卸载重绑） | 1 |
+| Phase 45（drop-in 前置 JiJ 崩溃） | 1 |
 | 品牌 / mod id 迁移（oreui → hiore） | 1 |
-| **合计** | **52** |
+| **合计** | **53** |
 
 ## 递增规则
 
@@ -93,7 +94,7 @@
 示例：
 
 ```text
-26.45.52+26.2   → 修复 3 个问题
+26.45.53+26.2   → 修复 3 个问题
 26.45.55+26.2   → 新增 1 个控件
 26.45.56+26.2   → 新增 1 个能力
 ```
@@ -102,7 +103,7 @@
 
 Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<short-commit>-<mc>.jar`（`+` 在 commit 前、`-` 在 MC 前，刻意与常规版本号相反）。`<short-commit>` 由构建时 `git rev-parse --short=7 HEAD` 自动生成；`<mc>` 为目标 MC 版本（当前 26.2）。
 
-例如：`HiOreOfficialExample+294d908-26.2.jar`。
+例如：`HiOreOfficialExample+11d7e0d-26.2.jar`。
 
 ## 发布同步点
 
@@ -112,6 +113,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.45.52+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.45.53+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。
