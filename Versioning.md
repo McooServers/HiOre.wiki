@@ -102,7 +102,7 @@
 
 Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<short-commit>-<mc>.jar`（`+` 在 commit 前、`-` 在 MC 前，刻意与常规版本号相反）。`<short-commit>` 由构建时 `git rev-parse --short=7 HEAD` 自动生成；`<mc>` 为目标 MC 版本（当前 26.2）。
 
-例如：`HiOreOfficialExample+3387f8a-26.2.jar`。
+例如：`HiOreOfficialExample+294d908-26.2.jar`。
 
 ## 发布同步点
 

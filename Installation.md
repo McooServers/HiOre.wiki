@@ -48,10 +48,10 @@ dependencies {
 
 Releases 中同时提供：
 
-- **`hiore-26.45.52+26.2.jar`**：独立前置 mod。
-- **`HiOreOfficialExample+<short-commit>-26.2.jar`**：HiOre Official Example，自包含 adapter 与四个模块，打开后可直接浏览 14 页、30 个控件。
+- **`hiore-26.45.52+26.2.jar`**：独立前置 mod（唯一内嵌 `hiore-adapter-262` 与四个模块的包）。
+- **`HiOreOfficialExample+<short-commit>-26.2.jar`**：HiOre Official Example，轻量展示 add-on，本身不内嵌任何模块，**必须与上面的独立前置 mod 一起安装**，打开后可直接浏览 14 页、30 个控件。
 
-演示 mod 只用于展示与验收，不是运行时前置。**不要和独立前置 mod 同时安装**：两者使用相同的 mod id，Fabric 会报告重复 mod。
+演示 mod 只用于展示与验收，不是运行时前置。它通过 `fabric.mod.json` 声明依赖 `hiore`，与前置 mod 配合安装即可；因为展示包不再内嵌模块，两者不会重复类。
 
 详见 [演示 mod](Showcase)。
 

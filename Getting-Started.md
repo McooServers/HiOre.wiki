@@ -93,6 +93,6 @@ SceneBuilder.create(SizeToken.MODAL_W_MD, SizeToken.MODAL_H_MD)
 ./gradlew :hiore-official-example:runClient
 ```
 
-标题界面默认打开 Showcase；`F8` 重新打开，`Esc` 返回标题。也可以安装 Releases 中的自包含 demo jar 直接查看。
+标题界面默认打开 Showcase；`F8` 重新打开，`Esc` 返回标题。也可以从 Releases 额外安装展示 add-on（`HiOreOfficialExample+<short-commit>-26.2.jar`，需与独立前置 mod 一起安装）直接查看。
 
 下一步：[组件总览](Components) 或 [主题与字体](Theming-Fonts)。

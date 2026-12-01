@@ -2,10 +2,10 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.45.52+26.2.jar`（独立前置 mod）。
-- 只想看全部控件：`HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，自包含）。
+- 给整合包/客户端使用：`hiore-26.45.52+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
-两者不要同时安装。
+两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
 
 ### 需要 Fabric API 吗？
 
