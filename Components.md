@@ -85,4 +85,4 @@ SceneBuilder.create(SceneSize.LARGE)
         .build();
 ```
 
-> `row` / `column` 返回的容器是普通 `OreSurface(CARD)`，不是透明分组层；不要用全屏透明容器做布局分组。
+> `row` / `column` 返回的容器是普通 `OreSurface(CARD)`，不是透明分组层；不要用全屏透明容器做布局分组。需要无内层边框的扁平分组用 `group()` / `OreLayoutGroup`。

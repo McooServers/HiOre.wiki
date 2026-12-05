@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.45.55+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 给整合包/客户端使用：`hiore-26.46.55+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
 - 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
@@ -68,6 +68,22 @@ SceneBuilder.create(SceneSize.LARGE)
 ### 中文标题为什么以前显示成方框？
 
 旧版 `TypeRole.TITLE` 固定使用 `Minecraft Ten` 展示字体，该字体不含中文字形。自 `26.45.55+26.2` 起：标题仅纯 ASCII 时用 `Minecraft Ten`，含中文/非 ASCII 时自动回退正文默认字体，中文标题正常显示。
+
+### 如何做“一个底板内多组字段、无每行内层边框”？
+
+用无绘制的布局分组容器 `OreLayoutGroup` / `SceneBuilder.group()`（自 `26.46.55+26.2` 起）：
+
+```java
+SceneBuilder.create(SceneSize.MEDIUM)
+        .surface(SurfaceVariant.CARD, SizeToken.MODAL_W_MD, SizeToken.MODAL_W_SM,
+                SceneBuilder.column()
+                        .group(LayoutStyle.Direction.ROW, Space.MD,
+                                SceneBuilder.column().label("分组1").slider(0.2f))
+                        .group(LayoutStyle.Direction.ROW, Space.MD,
+                                SceneBuilder.column().label("分组2").slider(0.5f)));
+```
+
+`group()` 参与 `direction/gap/padding` 布局，但不包 `OreSurface`、不提交像素，所以**没有内层边框**；`.row()/.column()` 才会每组包一层 CARD。
 
 ### 如何改变 GUI 缩放？
 

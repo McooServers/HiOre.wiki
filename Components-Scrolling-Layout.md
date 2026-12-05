@@ -40,7 +40,24 @@
         .build())
 ```
 
-`row` / `column` 是普通 `OreSurface(CARD)` 的布局方向封装；它们参与包围盒层级推断，不是透明分组层。
+`row` / `column` 是普通 `OreSurface(CARD)` 的布局方向封装；它们参与包围盒层级推断，不是透明分组层。若需要**无每行内层边框**的扁平分组，用 `group()` / `OreLayoutGroup`（见下节）。
+
+## 无绘制分组容器（OreLayoutGroup）
+
+`SceneBuilder.group(direction, gap, content)` 返回 `OreLayoutGroup`：参与 `direction/gap/padding` 布局，但**不包 `OreSurface`、不提交像素**，所以没有背景/边框、不形成绘制层（不污染包围盒层级推断）。它不是控件。
+
+```java
+.surface(SurfaceVariant.CARD, SizeToken.MODAL_W_MD, SizeToken.MODAL_W_SM,
+        SceneBuilder.column()
+                .group(LayoutStyle.Direction.ROW, Space.MD,
+                        SceneBuilder.column().label("分组1").slider(0.2f))
+                .group(LayoutStyle.Direction.ROW, Space.MD,
+                        SceneBuilder.column().label("分组2").slider(0.5f)))
+```
+
+- `group(direction, content)` 默认 gap `Space.XS`；直接构造用 `new OreLayoutGroup(context, direction).gap(Space).padding(Space)`。
+- 对比：`.row()/.column()` 每组包一层 `CARD`（有内层边框）；`group()` 不包。
+- 自 `26.46.55+26.2` 起提供。
 
 ## PageLayout 模板
 
@@ -71,5 +88,5 @@ PageLayout.columns(context, List.of(
 ## 约束
 
 - 不支持 percent 宽度、media query、响应式断点。
-- 不用全屏透明容器做布局分组。
+- 不用全屏透明容器做布局分组；需要无绘制分组用 `OreLayoutGroup` / `group()`。
 - 滚动偏移属于数值状态，允许 `float`；外观参数必须 Token 化。
