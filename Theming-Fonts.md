@@ -51,7 +51,7 @@ OreFonts.setBodyFamily(OreFonts.Family.HARMONY);  // HarmonyOS Sans
 ```
 
 - 切换下一帧生效，无需重启或重载资源。
-- 标题始终使用 `Minecraft Ten`；正文/控件字体跟随 `Family`。
+- 标题仅纯 ASCII 时使用 `Minecraft Ten`；含中文/非 ASCII 时回退正文默认字体（避免缺字方框）。正文/控件字体跟随 `Family`。
 - 字体缓存按 `FontSet` 代次重建；资源重载窗口期会跳过异常帧。
 - 只使用内置字体，不要在业务层直接加载任意 TTF 绕过字体系统。
 

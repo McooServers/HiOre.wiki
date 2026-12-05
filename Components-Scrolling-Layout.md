@@ -11,6 +11,8 @@
 ```
 
 - `ScrollBarPolicy`：`AUTO`、`ALWAYS`、`HIDDEN`。
+- `SceneBuilder.scrollPane(policy, content)` 默认**填满父可用高度**（`flexGrow=1` + 自适应高），适合整页长表单；需要固定高度用 `scrollPane(policy, SizeToken, content)`。
+- 命中测试与指针事件会按 `scrollY` 换算，滚出视口的控件滚入后可正常点击。
 - 使用 `minHeight` 锁定内容高度，避免被父 flex 压扁。
 - 支持滚轮、拖动手柄、PageUp/PageDown、空闲淡出和裁剪。
 - 滚动容器负责 scissor；不要自己再叠加 per-widget 文本裁剪。

@@ -73,9 +73,10 @@
 
 ```java
 .toggle(true)
+.toggle(true, on -> saveFlag(on))   // 交互回调
 ```
 
-直接构造时用 `setOn(boolean)`。与 `ChoiceBox` 不同，Toggle 是开关而不是多选项。
+直接构造时用 `setOn(boolean)`（不触发回调）、`setOnChanged(Consumer<Boolean>)` 注册交互回调。与 `ChoiceBox` 不同，Toggle 是开关而不是多选项。
 
 ### OreChoiceBox
 
@@ -91,10 +92,12 @@
 
 ```java
 .slider(0.4f)
+.slider(0.4f, v -> saveVolume(v))             // 交互回调
 .slider(SliderMode.DISCRETE_TICKS, 0.5f)
 ```
 
 - `CONTINUOUS`：连续值；`DISCRETE_TICKS`：离散刻度。
+- `setOnChanged(Consumer<Float>)` 在用户拖动/按键改变数值时回调；程序化 `setValue` 不触发。
 - 支持拖拽、方向键、指针捕获；值范围 0..1。
 - 数值是业务状态，允许 `float`；尺寸/颜色仍必须 Token 化。
 
@@ -142,10 +145,12 @@
 
 ```java
 .keybind(KeyConflictPolicy.WARN, GLFW.GLFW_KEY_O)
+.keybind(KeyConflictPolicy.WARN, GLFW.GLFW_KEY_O, code -> saveKey(code))  // 捕获完成回调
 ```
 
 - `WARN`：冲突时红色外框 + Tooltip；`ALLOW`：允许冲突。
 - 键码使用 GLFW key code；显示名与冲突检测由 adapter 处理。
+- `setOnChanged(IntConsumer)` 在捕获成功时回调新键码；捕获中按 `Esc` 取消并保留原键。
 - 不要用字符串键名作为主创建路径。
 
 ## 组合示例

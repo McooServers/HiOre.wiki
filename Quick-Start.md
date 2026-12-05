@@ -2,7 +2,7 @@
 
 ## 1. 选择接入方式
 
-- 只运行、不开发：下载 Releases 的 `hiore-26.45.53+26.2.jar`，放入 `mods/`。
+- 只运行、不开发：下载 Releases 的 `hiore-26.45.55+26.2.jar`，放入 `mods/`。
 - 开发模组：使用 Maven local 或源码依赖 adapter。
 
 完整步骤见 [安装](Installation)。
@@ -40,9 +40,9 @@ private static SceneModel buildScene() {
 ## 4. 加一点交互
 
 ```java
-.toggle(true)
+.toggle(true, on -> {} /* 保存开关 */)
 .choiceBox(ChoiceMode.CHECKBOX_MULTI, true)
-.slider(SliderMode.CONTINUOUS, 0.4f)
+.slider(0.4f, v -> {} /* 保存数值 */)
 .progressBar(ProgressStyle.CONTINUOUS, 0.6f)
 .textField(InputValidation.TEXT, 64, "hello")
 .badge("New", BadgeSeverity.INFO)

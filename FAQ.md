@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.45.53+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 给整合包/客户端使用：`hiore-26.45.55+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
 - 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
@@ -51,6 +51,23 @@ OreFonts.setBodyFamily(OreFonts.Family.HARMONY);
 ```
 
 下一帧生效，不需要重启。
+
+### 开关 / 滑块 / 按键怎么拿到变化回调？
+
+用带回调的重载，交互时触发，**不需要遍历组件树轮询**：
+
+```java
+SceneBuilder.create(SceneSize.LARGE)
+        .toggle(true, on -> saveFlag(on))
+        .slider(0.5f, v -> saveVolume(v))
+        .keybind(KeyConflictPolicy.WARN, keyCode, code -> saveKey(code));
+```
+
+程序化调用 `setOn`/`setValue`/`setKeyCode` 不会触发回调；按键捕获中按 `Esc` 取消并保留原键。
+
+### 中文标题为什么以前显示成方框？
+
+旧版 `TypeRole.TITLE` 固定使用 `Minecraft Ten` 展示字体，该字体不含中文字形。自 `26.45.55+26.2` 起：标题仅纯 ASCII 时用 `Minecraft Ten`，含中文/非 ASCII 时自动回退正文默认字体，中文标题正常显示。
 
 ### 如何改变 GUI 缩放？
 
