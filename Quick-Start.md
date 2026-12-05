@@ -2,7 +2,7 @@
 
 ## 1. 选择接入方式
 
-- 只运行、不开发：下载 Releases 的 `hiore-26.46.56+26.2.jar`，放入 `mods/`。
+- 只运行、不开发：下载 Releases 的 `hiore-26.46.57+26.2.jar`，放入 `mods/`。
 - 开发模组：使用 Maven local 或源码依赖 adapter。
 
 完整步骤见 [安装](Installation)。

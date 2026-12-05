@@ -9,36 +9,39 @@
 当前发布版本：
 
 ```text
-26.46.56+26.2
+26.46.57+26.2
 ```
 
 上一版本：
 
 ```text
-26.46.55+26.2
+26.46.56+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
 | `46` | 上线以来累计新增的用户可见功能数 |
-| `56` | 上线以来累计修复的问题数 |
+| `57` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
 中间两位累计计数，不随每次发布重置。
 
 ## 版本审计口径
 
-**26.46.56+26.2（已发布）：功能 46 / 修复 56**
+**26.46.57+26.2（已发布）：功能 46 / 修复 57**
 
 - 30 个控件；4 个页面布局模板；12 项能力（与上一版相同）。
-- 本版为修复：`SceneModel` 构造器由包内可见改为 **public**（Token 尺寸），第三方可跨包直接 `new SceneModel(...)`；`SceneBuilder.build()` 路径不变。修复数 55→56，功能/能力不变；Showcase 18 页不变。
-- 发布基线：`./gradlew check` 328 tests / 0 failures；release workflow completed success。
+- 本版为修复：新增宽场景尺寸 Token `SizeToken.SCENE_WIDE`(448) / `SCENE_EXTRA_WIDE`(480)（`SceneModel` 公开构造器按 Token 接受 448/480 宽，避免第三方反射包内 float 构造器）；修复 `OreScrollPane` 在首帧宽度未稳定（`bounds().width()==0`）时测量内容导致 `minHeight` 错误的问题。修复数 56→57，功能/能力不变；Showcase 18 页不变。
+- 发布基线：`./gradlew check` 331 tests / 0 failures；release workflow completed success。
+
+**26.46.56+26.2（更早）：功能 46 / 修复 56**
+
+- `SceneModel` 构造器改 public（Token 尺寸，跨包可 `new`）；Showcase 18 页。
 
 **26.46.55+26.2（更早）：功能 46 / 修复 55**
 
-- 30 个控件；4 个页面布局模板；12 项能力（新增 `OreLayoutGroup` / `SceneBuilder.group()` 无绘制布局分组容器）。
-- Showcase 18 页。
+- 30 个控件；4 个页面布局模板；12 项能力（新增 `OreLayoutGroup` / `SceneBuilder.group()` 无绘制布局分组容器）；Showcase 18 页。
 
 **26.45.55+26.2（更早）：功能 45 / 修复 55**
 
@@ -52,7 +55,7 @@
 
 **26.44.52+26.2（更早）：功能 44**
 
-- 30 个控件；4 个页面布局模板；10 项能力，均与上一版相同。
+- 30 个控件；4 个页面布局模板；10 项能力。
 - 含 `OreModelPreview`，但无 chrome 开关。
 
 **26.43.52+26.2（更早）：功能 43**
@@ -60,7 +63,7 @@
 - 29 个控件；4 个页面布局模板；10 项能力。
 - 不含 `OreModelPreview`。
 
-**修复：56**
+**修复：57**
 
 按问题统计册 / Phase 条目累计（每个条目可能包含多个文件改动）：
 
@@ -85,8 +88,9 @@
 | Phase 46（ScrollPane 滚动后命中） | 1 |
 | Phase 47（设置页表单：回调/滚动填充/中文标题） | 1 |
 | Phase 49（`SceneModel` 构造器公开） | 1 |
+| Phase 50（宽场景 Token + ScrollPane 稳定宽度测量） | 1 |
 | 品牌 / mod id 迁移（oreui → hiore） | 1 |
-| **合计** | **56** |
+| **合计** | **57** |
 
 ## 递增规则
 
@@ -100,9 +104,9 @@
 示例：
 
 ```text
-26.46.56+26.2   → 修复 1 个问题（SceneModel 构造器公开）
-26.46.57+26.2   → 新增 1 个控件
-26.46.58+26.2   → 新增 1 个能力
+26.46.57+26.2   → 修复 1 个问题（宽场景 Token + ScrollPane 测量）
+26.46.58+26.2   → 新增 1 个控件
+26.46.59+26.2   → 新增 1 个能力
 ```
 
 ## 展示 mod 命名
@@ -119,6 +123,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.46.56+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.46.57+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。

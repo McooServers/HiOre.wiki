@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.46.56+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 给整合包/客户端使用：`hiore-26.46.57+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
 - 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
@@ -99,6 +99,8 @@ SceneInstance instance = model.instantiate(componentContext);
 ```
 
 `SceneBuilder.build()` 仍是推荐创建路径；直接构造适合已有 `IWidgetFactory` 集合的高级场景。
+
+宽场景（448 / 480）用 `SizeToken.SCENE_WIDE` / `SizeToken.SCENE_EXTRA_WIDE`（自 `26.46.57+26.2` 起）。包内 `float` 构造器不公开（ArchUnit 禁止公开裸 float 尺寸），无需也不能再反射调用。
 
 ### 如何改变 GUI 缩放？
 
