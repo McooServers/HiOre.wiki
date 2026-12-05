@@ -9,45 +9,36 @@
 当前发布版本：
 
 ```text
-26.46.55+26.2
+26.46.56+26.2
 ```
 
 上一版本：
 
 ```text
-26.45.55+26.2
+26.46.55+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
 | `46` | 上线以来累计新增的用户可见功能数 |
-| `55` | 上线以来累计修复的问题数 |
+| `56` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
 中间两位累计计数，不随每次发布重置。
 
 ## 版本审计口径
 
-**26.46.55+26.2（已发布）：功能 46 / 修复 55**
+**26.46.56+26.2（已发布）：功能 46 / 修复 56**
 
-- 30 个控件（含 `OreModelPreview`：自由拖拽 / 自动环绕 / 固定正交，`setChromeVisible` 可隐藏外壳）；
-- 4 个页面布局模板（Top Nav / Sidebar / Single Page / Columns）；
-- 12 项能力：
-  1. 声明式 Scene DSL；
-  2. `HiOreHost` 一条式挂载；
-  3. 语义主题与内置暗色值表；
-  4. 字体打包与热切换；
-  5. 独立 GUI scale；
-  6. 中文 IME；
-  7. 浮层栈（content/popup/tooltip/toast/modal）；
-  8. 8/16/32 图标网格；
-  9. 可选 HTML/CSS 输入层；
-  10. 独立前置 mod 分发；
-  11. 模型预览外壳开关（chrome，只提交模型）；
-  12. 无绘制布局分组容器（`OreLayoutGroup` / `SceneBuilder.group()`，扁平分组无内层边框）。
-- 本版新增（功能 +1）：`dev.hiore.components.layout.OreLayoutGroup`（layout-only，不覆写 render，零提交、不形成绘制层）与 `SceneBuilder.group(direction, gap, content)` / `group(direction, content)`；Showcase 扩至 18 页。修复数不变（55）。
-- 发布基线：`./gradlew check` 327 tests / 0 failures；release workflow completed success。
+- 30 个控件；4 个页面布局模板；12 项能力（与上一版相同）。
+- 本版为修复：`SceneModel` 构造器由包内可见改为 **public**（Token 尺寸），第三方可跨包直接 `new SceneModel(...)`；`SceneBuilder.build()` 路径不变。修复数 55→56，功能/能力不变；Showcase 18 页不变。
+- 发布基线：`./gradlew check` 328 tests / 0 failures；release workflow completed success。
+
+**26.46.55+26.2（更早）：功能 46 / 修复 55**
+
+- 30 个控件；4 个页面布局模板；12 项能力（新增 `OreLayoutGroup` / `SceneBuilder.group()` 无绘制布局分组容器）。
+- Showcase 18 页。
 
 **26.45.55+26.2（更早）：功能 45 / 修复 55**
 
@@ -69,7 +60,7 @@
 - 29 个控件；4 个页面布局模板；10 项能力。
 - 不含 `OreModelPreview`。
 
-**修复：55**
+**修复：56**
 
 按问题统计册 / Phase 条目累计（每个条目可能包含多个文件改动）：
 
@@ -93,8 +84,9 @@
 | Phase 45（drop-in 前置 JiJ 崩溃） | 1 |
 | Phase 46（ScrollPane 滚动后命中） | 1 |
 | Phase 47（设置页表单：回调/滚动填充/中文标题） | 1 |
+| Phase 49（`SceneModel` 构造器公开） | 1 |
 | 品牌 / mod id 迁移（oreui → hiore） | 1 |
-| **合计** | **55** |
+| **合计** | **56** |
 
 ## 递增规则
 
@@ -108,9 +100,9 @@
 示例：
 
 ```text
-26.46.55+26.2   → 新增 1 个能力（无绘制布局分组容器）
-26.46.56+26.2   → 修复 1 个问题
+26.46.56+26.2   → 修复 1 个问题（SceneModel 构造器公开）
 26.46.57+26.2   → 新增 1 个控件
+26.46.58+26.2   → 新增 1 个能力
 ```
 
 ## 展示 mod 命名
@@ -127,6 +119,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.46.55+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.46.56+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。

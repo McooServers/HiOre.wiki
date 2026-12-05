@@ -86,3 +86,4 @@ SceneBuilder.create(SceneSize.LARGE)
 ```
 
 > `row` / `column` 返回的容器是普通 `OreSurface(CARD)`，不是透明分组层；不要用全屏透明容器做布局分组。需要无内层边框的扁平分组用 `group()` / `OreLayoutGroup`。
+> `SceneModel` 自 `26.46.56+26.2` 起提供公开构造器（Token 尺寸），不经过 `SceneBuilder` 也可直接 `new SceneModel(...)` 并 `instantiate(context)`。

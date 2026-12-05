@@ -30,7 +30,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 两种使用方式
 
-1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.46.55+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
+1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.46.56+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
 2. **源码 / Maven**：克隆仓库，`publishToMavenLocal` 后用 `modImplementation` 依赖 adapter；四个纯 Java 模块通过 POM 传递。
 
 详见 [安装](Installation) 与 [接入](Getting-Started)。
@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.46.55+26.2**
+当前发布版本：**26.46.56+26.2**
 
-上一版本：**26.45.55+26.2**。本版新增无绘制布局分组容器 `OreLayoutGroup` / `SceneBuilder.group()`（扁平分组、无每行内层边框）；Showcase 扩至 18 页。
+上一版本：**26.46.55+26.2**。本版修复：`SceneModel` 构造器改为公开（可直接 `new`，Token 尺寸）；Showcase 18 页不变。
 
 版本号含义见 [版本号规则](Versioning)。
 
