@@ -1,8 +1,8 @@
 # 组件总览
 
-HiOre 共 **30 个控件**（v1 20 + v2 10）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
+HiOre 共 **32 个控件**（v1 20 + v2 10 + E 扩展 2：`OreIconButton`、`OreModSwitcherDrawer`）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
 
-> `OreModelPreview` 自 **26.44.52+26.2** 起提供；上一版本 `26.43.52+26.2` 为 29 个控件。
+> E1–E6 扩展（`26.52.57+26.2`）在不破坏既有 API 的前提下新增：布局定位/`wrap`/`OreBox` 容器、`FitPolicy` 等比自适应、`OreModal` 自定义内容与多层弹窗栈、`OreItemSlot` 单数与动态数量色、`OreIconButton`、跨模组切换器。`OreBox` 为无绘制布局容器，不计入控件（同 `OreLayoutGroup`）。
 
 ## 基础原子与表单（13）
 
@@ -87,3 +87,16 @@ SceneBuilder.create(SceneSize.LARGE)
 
 > `row` / `column` 返回的容器是普通 `OreSurface(CARD)`，不是透明分组层；不要用全屏透明容器做布局分组。需要无内层边框的扁平分组用 `group()` / `OreLayoutGroup`。
 > `SceneModel` 自 `26.46.56+26.2` 起提供公开构造器（Token 尺寸），不经过 `SceneBuilder` 也可直接 `new SceneModel(...)` 并 `instantiate(context)`。宽场景（448 / 480）用 `SizeToken.SCENE_WIDE` / `SCENE_EXTRA_WIDE`（自 `26.46.57+26.2`）。
+## E 扩展控件与能力（26.52.57+26.2）
+
+| 名称 | 类型 | SceneBuilder / 入口 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `OreIconButton` | 控件 | `iconButton(IconKey,String, int, Runnable)` | 无边框图标按钮：`IconKey` 或外部纹理、active=ACCENT、`hitPadding` 命中外扩、默认无背景 |
+| `OreModSwitcherDrawer` | 控件 | `HiOreHost.openModSwitcher(currentId)` | 左侧 160px 跨模组切换抽屉，当前项强调条，点条目切换 |
+| `OreBox` | 容器（不计控件） | `SceneBuilder.box(w,h,content)` | 无绘制布局容器，支持 `clipChildren` |
+| `OreModal`（自定义内容） | 控件 | `new OreModal(ctx,title,OreWidget,w,h)` | 内嵌任意控件；多层弹窗栈 |
+| `OreItemSlot`（增强） | 控件 | — | `setShowSingleCount` / `setCountArgb` / `setCountColor`，`bounds()` 居中 |
+| `FitPolicy` | API 枚举 | `SceneBuilder.fitPolicy(FitPolicy.CONTAIN)` | 等比缩放适配视口（`minFitScale/maxFitScale/fitMargin`） |
+| `HiOreScreenRegistry` | adapter API | `register/entries/availableEntries/open/openLastOrDefault` | 跨模组界面注册表 + 全局快捷键 `key.hiore.open_menu` |
+
+`LayoutStyle`（E1）新增 `position(Position)`、`wrap(Wrap)`、`inset/left/top/right/bottom`、`maxWidth/maxHeight`、`flexShrink`、`margin`；`SceneBuilder.create(float,float)` 支持任意基准尺寸。

@@ -12,6 +12,18 @@ HiOre 的浮层由 `OverlayManager` 统一管理，层级从低到高：内容�
 - 打开时锁定焦点；Esc 关闭最上层 Modal。
 - 直接构造时可 `setOpen(true)`、读取 `isFocusLocked()` 与 `setViewport(Rect2f)`。
 - 不要在业务层自绘遮罩；使用 Modal。
+- **自定义内容模式（`26.52.57+26.2`）**：`new OreModal(ctx, title, OreWidget content, float width, float height)` 可内嵌任意控件（按钮、文本框、滚动区）。内容由内部子 `ComponentTree` 驱动：点内部控件正常触发且**不关闭**；点遮罩 / 右上 × / ESC 关闭并触发 `setOnClose(Runnable)`（每次 open→close 一次）。可选 `setShowHeader/setShowCloseButton/setCloseOnBackdropClick`。
+- **多层弹窗栈**：多个 Modal 可叠加，只有栈顶接收输入；`OverlayManager.closeTop()` 只关闭栈顶并恢复下层交互。
+
+## OreModSwitcherDrawer
+
+跨模组切换抽屉（自 `26.52.57+26.2`）。停靠视口左侧宽 160px，模态层（`OverlayManager.Layer.MODAL`），顶部标题栏 + 关闭 ×，下方条目列表（图标 + 名称），当前项左侧 `ACCENT` 强调条；点条目关闭并回调选中 id，点右侧遮罩 / ESC / × 关闭。
+
+```java
+host.openModSwitcher("hiore:showcase");
+```
+
+结合 `HiOreScreenRegistry` 注册可切换界面，并由全局键 `key.hiore.open_menu`（默认未绑定，可在按键设置绑定）触发 `openLastOrDefault()`。
 
 ## OreTooltip
 

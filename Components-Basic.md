@@ -30,10 +30,21 @@
 .icon(OreIcons.SEARCH, SizeToken.ICON_MD)
 ```
 
-- 内置：`CHECK`、`CHEVRON_DOWN`、`CLOSE`、`SEARCH`、`DOT`、`PLUS`。
+- 内置：`CHECK`、`CHEVRON_DOWN`、`CLOSE`、`SEARCH`、`DOT`、`PLUS`、`MENU`（16×16 汉堡）。
 - 只支持 8/16/32 单色网格；`IconRegistry.register(IconKey, IconSpec)` 注册自定义点阵。
 - `IconSpec.ofStrings("..##....", ...)` 自动推断网格；非法行宽会被拒绝。
 - 16/32 大图标按行游程提交；不要在高密度列表中大量使用 32×32。
+
+### OreIconButton
+
+```java
+.iconButton(OreIcons.MENU, 16, () -> openMenu())
+.iconButton("mymod:textures/gui/icon.png", 16, () -> run())
+```
+
+- 无边框图标按钮（自 `26.52.57+26.2`）：默认无背景无边框，hover 轻微底色；图标在 bounds 中居中。
+- 两种模式：内置 `IconKey` 点阵，或外部纹理 id（缺失/非法时静默占位并限频日志）。
+- `setActive(true)` 使用 `ACCENT_DEFAULT`；`setIconColor/setHoverColor` 改色；`setHitPadding` 扩大命中。
 
 ### OreSurface
 

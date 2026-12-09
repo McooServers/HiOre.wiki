@@ -6,7 +6,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 能做什么
 
-- **30 个控件**：按钮、开关、滑块、输入框、标签页、滚动容器、模态框、物品槽、实体预览、3D 模型预览等。
+- **32 个控件**：按钮、开关、滑块、输入框、标签页、滚动容器、模态框（含自定义内容）、无边框图标按钮、物品槽、实体预览、3D 模型预览、跨模组切换抽屉等。
 - **声明式 Scene DSL**：`SceneBuilder` 用 Token 和回调描述整个界面，`HiOreHost.mount(screen, scene)` 一次挂载。
 - **页面布局模板**：Top Nav、Sidebar、Single Page、Columns。
 - **主题与字体**：语义 Token、内置暗色主题、`Minecraft Ten` / `HarmonyOS Sans` 热切换。
@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.46.57+26.2**
+当前发布版本：**26.52.57+26.2**
 
-上一版本：**26.46.56+26.2**。本版修复：新增宽场景尺寸 Token `SizeToken.SCENE_WIDE`(448)/`SCENE_EXTRA_WIDE`(480)，并修复 `OreScrollPane` 首帧宽度未稳定时的内容高度测量；Showcase 18 页不变。
+上一版本：**26.46.57+26.2**。本版为 GUI 能力扩展（E1–E6）：`LayoutStyle` 新增 `position/wrap/inset/maxSize/flexShrink/margin` 与无绘制容器 `OreBox`；`FitPolicy.CONTAIN` 等比自适应；`OreModal` 自定义内容与多层弹窗栈；`OreItemSlot` 单数与动态数量色；`OreIconButton`（含 `MENU` 汉堡图标）；跨模组切换器 `HiOreScreenRegistry` + 可绑定全局快捷键。新增 2 个控件（共 32），Showcase 24 页。
 
 版本号含义见 [版本号规则](Versioning)。
 

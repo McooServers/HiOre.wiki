@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.46.57+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 给整合包/客户端使用：`hiore-26.52.57+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
 - 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
@@ -143,6 +143,22 @@ OreGuiScale.setOverride(2);
 ### 可以二次分发吗？
 
 可以，遵循 LGPL-3.0-only。发布产物必须携带 `LICENSE` / `NOTICE`；不要打包基岩版提取纹理、未授权字体或其他受限资产。
+
+### 如何做等比自适应缩放？
+
+用 `SceneBuilder.fitPolicy(FitPolicy.CONTAIN)`（自 `26.52.57+26.2`）；`minFitScale` / `maxFitScale` / `fitMargin` 控制缩放范围与留边。基准画布始终按逻辑尺寸布局，渲染与输入侧统一变换，指针命中在缩放下保持正确。
+
+### 如何弹出自定义内容弹窗？
+
+用自定义内容模式 `new OreModal(ctx, title, content, width, height)`（自 `26.52.57+26.2`），把任意 `OreWidget` 作为内容；通过 `ComponentTree.overlayManager().push(modal, OverlayManager.Layer.MODAL)` 显示并 `setOpen(true)`。点内部控件不关闭，遮罩 / × / ESC 关闭并触发 `setOnClose`；多个 Modal 可叠加，仅栈顶接收输入。
+
+### 跨模组切换器与全局快捷键？
+
+用 `HiOreScreenRegistry.register(new Entry(id,title,icon,texture,priority,available,opener))` 注册界面；`HiOreHost.openModSwitcher(currentId)` 打开左侧抽屉。全局键 `key.hiore.open_menu` 默认未绑定，可在“控制→按键绑定”的 HiOre 分类里绑定，无界面（`screen==null`）时按下调用 `openLastOrDefault()`。
+
+### 物品槽如何显示单数或动态数量颜色？
+
+`OreItemSlot.setShowSingleCount(true)` 让数量 1 也显示；`setCountArgb(int)` 用自定义 ARGB（如缺料红 / 达标绿），`setCountColor(ColorRole)` 用主题色，`clearCountColor()` 恢复默认。物品图标按实际 `bounds()` 居中缩放。
 
 ### 遇到问题怎么反馈？
 

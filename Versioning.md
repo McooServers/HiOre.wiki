@@ -9,19 +9,19 @@
 当前发布版本：
 
 ```text
-26.46.57+26.2
+26.52.57+26.2
 ```
 
 上一版本：
 
 ```text
-26.46.56+26.2
+26.46.57+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
-| `46` | 上线以来累计新增的用户可见功能数 |
+| `52` | 上线以来累计新增的用户可见功能数 |
 | `57` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
@@ -29,7 +29,13 @@
 
 ## 版本审计口径
 
-**26.46.57+26.2（已发布）：功能 46 / 修复 57**
+**26.52.57+26.2（已发布）：功能 52 / 修复 57**
+
+- 32 个控件；4 个页面布局模板；18 项能力（新增 6 项：E1 定位/约束 + `OreBox`、E2 `FitPolicy` 等比自适应、E3 自定义内容 + 多层弹窗栈、E4 物品槽单数/动态数量色、E5 纹理 + 图标按钮 + `MENU`、E6 跨模组切换器）。
+- 本次为能力扩展：功能 46→52，修复数不变；新增控件 `OreIconButton`、`OreModSwitcherDrawer`；Showcase 18→24 页。
+- 发布基线：`./gradlew check` 374 tests / 0 failures；release workflow completed success。
+
+**26.46.57+26.2（更早）：功能 46 / 修复 57**
 
 - 30 个控件；4 个页面布局模板；12 项能力（与上一版相同）。
 - 本版为修复：新增宽场景尺寸 Token `SizeToken.SCENE_WIDE`(448) / `SCENE_EXTRA_WIDE`(480)（`SceneModel` 公开构造器按 Token 接受 448/480 宽，避免第三方反射包内 float 构造器）；修复 `OreScrollPane` 在首帧宽度未稳定（`bounds().width()==0`）时测量内容导致 `minHeight` 错误的问题。修复数 56→57，功能/能力不变；Showcase 18 页不变。
@@ -123,6 +129,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.46.57+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.52.57+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。
