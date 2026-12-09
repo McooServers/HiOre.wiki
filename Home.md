@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.52.57+26.2**
+当前发布版本：**26.52.60+26.2**
 
-上一版本：**26.46.57+26.2**。本版为 GUI 能力扩展（E1–E6）：`LayoutStyle` 新增 `position/wrap/inset/maxSize/flexShrink/margin` 与无绘制容器 `OreBox`；`FitPolicy.CONTAIN` 等比自适应；`OreModal` 自定义内容与多层弹窗栈；`OreItemSlot` 单数与动态数量色；`OreIconButton`（含 `MENU` 汉堡图标）；跨模组切换器 `HiOreScreenRegistry` + 可绑定全局快捷键。新增 2 个控件（共 32），Showcase 24 页。
+上一版本：**26.52.57+26.2**。本版为缺陷修复（E2/E3/E6）：修复 `FitPolicy.CONTAIN` 下裁剪逆变换（弹窗/滚动区不再被裁空）；`OreModal` 关闭后即时从浮层栈清理、POINTER_DOWN 原始事件透传子控件；`OreModSwitcherDrawer` 独占拦截所有输入，`openModSwitcher` 再次调用为开关切换（不叠层）。控件数与 Showcase 页数不变（32 / 24 页）。
 
 版本号含义见 [版本号规则](Versioning)。
 
