@@ -10,7 +10,7 @@ HiOre Official Example 是 HiOre 的示例与展示 mod，覆盖全部 32 个控
 HiOreOfficialExample+<short-commit>-26.2.jar
 ```
 
-放入 `mods/`，并**同时安装独立前置 mod `hiore-26.52.60+26.2.jar`**。展示包本身不内嵌 `hiore-adapter-262` 与 `core/layout/theme/components`，它声明依赖 `hiore`，由前置 mod 提供这些模块。
+放入 `mods/`，并**同时安装独立前置 mod `hiore-26.53.62+26.2.jar`**。展示包本身不内嵌 `hiore-adapter-262` 与 `core/layout/theme/components`，它声明依赖 `hiore`，由前置 mod 提供这些模块。
 
 > 两个包都是必需的：前置 mod 提供库与 adapter，展示包只提供 Showcase 界面。二者不会重复内嵌模块，也不会冲突。
 

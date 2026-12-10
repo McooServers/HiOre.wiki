@@ -9,37 +9,41 @@
 当前发布版本：
 
 ```text
-26.52.60+26.2
+26.53.62+26.2
 ```
 
 上一版本：
 
 ```text
-26.52.57+26.2
+26.52.60+26.2
 ```
 
 | 字段 | 含义 |
 | :--- | :--- |
 | `26` | 目标 Minecraft 大版本（26.x） |
-| `52` | 上线以来累计新增的用户可见功能数 |
-| `60` | 上线以来累计修复的问题数 |
+| `53` | 上线以来累计新增的用户可见功能数 |
+| `62` | 上线以来累计修复的问题数 |
 | `+26.2` | jar 适用的 Minecraft 版本 |
 
 中间两位累计计数，不随每次发布重置。
 
 ## 版本审计口径
 
-**26.52.60+26.2（已发布）：功能 52 / 修复 60**
+**26.53.62+26.2（已发布）：功能 53 / 修复 62**
 
-- 32 个控件；4 个页面布局模板；18 项能力（与上一版相同）。
-- 本版为缺陷修复（+3）：E2 `FitPolicy.CONTAIN` 裁剪逆变换（`pushClip`/`currentScissor` 用 pose 逆变换/变换，弹窗与滚动区不再被裁空）；E3 `OreModal` 关闭后即时从浮层栈清理、`closeTop` 跳过已关闭条目、POINTER_DOWN 原始事件透传子控件；E6 `OreModSwitcherDrawer` 独占拦截所有输入、`HiOreHost.openModSwitcher` 再次调用为开关切换（不叠层）。Showcase 24 页不变。
-- 发布基线：`./gradlew check` 381 tests / 0 failures；release workflow completed success。
+- 32 个控件；4 个页面布局模板；19 项能力。
+- 新增：`SceneBuilder.preferredGuiScale(int)` / `SceneModel.preferredGuiScale()` 单界面 GUI 缩放作用域（`0` 跟随原版/全局），由 `HiOreHost` 在 tick/render/输入/PIP 内局部生效，不污染全局 `OreGuiScale.setOverride`；功能数 52→53。
+- 修复：鼠标不按键移动时悬停不刷新/移开残留（宿主合成被动 `POINTER_MOVE`，释放后重新命中；#19）；新建禁用控件首帧闪烁 80ms DEFAULT→DISABLED（#7）；修复数 60→62。
+- Showcase 24 页（新增 E1–E6 六页）；发布基线 `./gradlew check` 389 tests / 0 failures；release workflow completed success。
+
+**26.52.60+26.2（更早）：功能 52 / 修复 60**
+
+- 32 个控件；4 个页面布局模板；18 项能力。
+- 修复 E2 CONTAIN 裁剪逆变换、E3 弹窗关闭清理与原始事件透传、E6 抽屉独占与开关切换；修复数 57→60。
 
 **26.52.57+26.2（更早）：功能 52 / 修复 57**
 
-- 32 个控件；4 个页面布局模板；18 项能力（新增 6 项：E1 定位/约束 + `OreBox`、E2 `FitPolicy` 等比自适应、E3 自定义内容 + 多层弹窗栈、E4 物品槽单数/动态数量色、E5 纹理 + 图标按钮 + `MENU`、E6 跨模组切换器）。
-- 本次为能力扩展：功能 46→52，修复数不变；新增控件 `OreIconButton`、`OreModSwitcherDrawer`；Showcase 18→24 页。
-- 发布基线：`./gradlew check` 374 tests / 0 failures；release workflow completed success。
+- 32 个控件（新增 `OreIconButton`、`OreModSwitcherDrawer`）；4 个页面布局模板；18 项能力（新增 6 项：E1 定位/约束 + `OreBox`、E2 `FitPolicy` 等比自适应、E3 自定义内容 + 多层弹窗栈、E4 物品槽单数/动态数量色、E5 纹理 + 图标按钮 + `MENU`、E6 跨模组切换器）；功能数 46→52；Showcase 18→24 页。
 
 **26.46.57+26.2（更早）：功能 46 / 修复 57**
 
@@ -75,7 +79,7 @@
 - 29 个控件；4 个页面布局模板；10 项能力。
 - 不含 `OreModelPreview`。
 
-**修复：60**
+**修复：62**
 
 按问题统计册 / Phase 条目累计（每个条目可能包含多个文件改动）：
 
@@ -101,9 +105,10 @@
 | Phase 47（设置页表单：回调/滚动填充/中文标题） | 1 |
 | Phase 49（`SceneModel` 构造器公开） | 1 |
 | Phase 50（宽场景 Token + ScrollPane 稳定宽度测量） | 1 |
+| Phase 52（E2 裁剪 / E3 弹窗清理 / E6 抽屉独占） | 3 |
+| Phase 53（被动悬停 / 首帧禁用过渡） | 2 |
 | 品牌 / mod id 迁移（oreui → hiore） | 1 |
-| Phase 52（E2/E3/E6 实机修复：CONTAIN 裁剪 / 弹窗清理+透传 / 抽屉独占防重） | 3 |
-| **合计** | **60** |
+| **合计** | **62** |
 
 ## 递增规则
 
@@ -117,9 +122,9 @@
 示例：
 
 ```text
-26.52.60+26.2   → 修复 3 个问题（E2 CONTAIN 裁剪 / E3 弹窗清理+透传 / E6 抽屉独占防重）
-26.52.61+26.2   → 新增 1 个控件
-26.52.62+26.2   → 新增 1 个能力
+26.53.62+26.2   → 修复 2 个问题 + 新增 1 个能力（单界面 GUI 缩放）
+26.53.63+26.2   → 修复 1 个问题
+26.54.63+26.2   → 新增 1 个控件
 ```
 
 ## 展示 mod 命名
@@ -136,6 +141,6 @@ Showcase 不使用常规版本号，文件名格式为 `HiOreOfficialExample+<sh
 - `dev.hiore.api.HiOre.VERSION`；
 - README 的依赖/下载示例；
 - 本 Wiki 的当前版本；
-- Git tag：已发布 `v26.52.60+26.2`；展示 mod 资产名由 workflow 自动生成。
+- Git tag：已发布 `v26.53.62+26.2`；展示 mod 资产名由 workflow 自动生成。
 
 `fabric.mod.json` 的版本由构建从 Gradle `version` 展开，不需要手写。

@@ -87,6 +87,7 @@ SceneBuilder.create(SceneSize.LARGE)
 
 > `row` / `column` 返回的容器是普通 `OreSurface(CARD)`，不是透明分组层；不要用全屏透明容器做布局分组。需要无内层边框的扁平分组用 `group()` / `OreLayoutGroup`。
 > `SceneModel` 自 `26.46.56+26.2` 起提供公开构造器（Token 尺寸），不经过 `SceneBuilder` 也可直接 `new SceneModel(...)` 并 `instantiate(context)`。宽场景（448 / 480）用 `SizeToken.SCENE_WIDE` / `SCENE_EXTRA_WIDE`（自 `26.46.57+26.2`）。
+
 ## E 扩展控件与能力（26.52.57+26.2）
 
 | 名称 | 类型 | SceneBuilder / 入口 | 说明 |
@@ -100,3 +101,5 @@ SceneBuilder.create(SceneSize.LARGE)
 | `HiOreScreenRegistry` | adapter API | `register/entries/availableEntries/open/openLastOrDefault` | 跨模组界面注册表 + 全局快捷键 `key.hiore.open_menu` |
 
 `LayoutStyle`（E1）新增 `position(Position)`、`wrap(Wrap)`、`inset/left/top/right/bottom`、`maxWidth/maxHeight`、`flexShrink`、`margin`；`SceneBuilder.create(float,float)` 支持任意基准尺寸。
+
+> 需要固定某个界面的 GUI scale 时用 `SceneBuilder.preferredGuiScale(int)`（`0` 跟随原版/全局；自 `26.53.62+26.2` 起），`HiOreHost` 只在当前界面的布局/渲染/输入/PIP 作用域内生效。

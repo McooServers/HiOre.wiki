@@ -7,7 +7,7 @@ HiOre 按职责拆成七个模块，依赖方向严格单向。
 | `hiore-core` | 纯 Java 基元：矩形、Insets、颜色、缓动、文本几何、像素吸附、对象池 |
 | `hiore-layout` | vendored taffy 桥接、LayoutNode 树、脏标记、两趟布局、ViewportClamp |
 | `hiore-theme` | 语义 Token、`OreTheme` 实例、状态矩阵、内置暗色值表 |
-| `hiore-components` | 30 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
+| `hiore-components` | 32 个控件、Scene DSL、焦点/输入、OverlayManager、平台接口 |
 | `hiore-adapter-262` | 唯一引用 Minecraft/Fabric 的模块：渲染、字体、资源、声音、输入、Screen 宿主 |
 | `hiore-official-example` | 开发/发布用 Showcase 示例 |
 | `hiore-consumer-test` | 只依赖公开 API 的编译期消费方 |

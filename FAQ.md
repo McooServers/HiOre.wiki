@@ -2,7 +2,7 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.52.60+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 给整合包/客户端使用：`hiore-26.53.62+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
 - 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
@@ -30,6 +30,19 @@ HiOre 是界面库，不修改服务端逻辑。`fabric.mod.json` 的 environmen
 ### 可以在自己的 Screen 里只挂一个按钮吗？
 
 可以。最小用法是 `SceneBuilder.create(...).button(...)` + `HiOreHost.mount(this, scene)`；不需要接管整个 Screen 的渲染。
+
+### 如何固定某个界面的 GUI Scale？
+
+用 `SceneBuilder.preferredGuiScale(int)`（`0` 表示跟随原版/全局 override，`2` 表示固定 GUI Scale 2）：
+
+```java
+SceneBuilder.create(800f, 450f)
+        .preferredGuiScale(2)
+        .label("Fixed canvas")
+        .build();
+```
+
+该缩放只由当前 `HiOreHost` 在自己的布局、渲染、输入逆变换与 PIP 路径内应用，不会改动其他界面的缩放；不要为此调用进程级 `OreGuiScale.setOverride`。
 
 ### 重复 mount 会怎样？
 

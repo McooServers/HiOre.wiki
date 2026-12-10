@@ -10,7 +10,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 - **声明式 Scene DSL**：`SceneBuilder` 用 Token 和回调描述整个界面，`HiOreHost.mount(screen, scene)` 一次挂载。
 - **页面布局模板**：Top Nav、Sidebar、Single Page、Columns。
 - **主题与字体**：语义 Token、内置暗色主题、`Minecraft Ten` / `HarmonyOS Sans` 热切换。
-- **独立 GUI scale**：不修改原版设置即可按 1/2/3/Auto 渲染。
+- **独立 GUI scale**：不修改原版设置即可按 1/2/3/Auto 渲染；也可用 `SceneBuilder.preferredGuiScale(int)` 只为单个界面锁定缩放。
 - **中文 IME**：输入框由 adapter 托管原版 `EditBox`。
 - **浮层与错误隔离**：Modal、Tooltip、Toast、ContextMenu、PanelFrame；单个控件异常不会中断整帧。
 - **游戏对象**：物品槽、物品网格、流体槽、实体预览、通用 3D 模型预览（可选隐藏外壳），全部通过句柄接口隔离原生类型。
@@ -30,7 +30,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 两种使用方式
 
-1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.46.57+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
+1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.53.62+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
 2. **源码 / Maven**：克隆仓库，`publishToMavenLocal` 后用 `modImplementation` 依赖 adapter；四个纯 Java 模块通过 POM 传递。
 
 详见 [安装](Installation) 与 [接入](Getting-Started)。
@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.52.60+26.2**
+当前发布版本：**26.53.62+26.2**
 
-上一版本：**26.52.57+26.2**。本版为缺陷修复（E2/E3/E6）：修复 `FitPolicy.CONTAIN` 下裁剪逆变换（弹窗/滚动区不再被裁空）；`OreModal` 关闭后即时从浮层栈清理、POINTER_DOWN 原始事件透传子控件；`OreModSwitcherDrawer` 独占拦截所有输入，`openModSwitcher` 再次调用为开关切换（不叠层）。控件数与 Showcase 页数不变（32 / 24 页）。
+上一版本：**26.52.60+26.2**。本版修复：鼠标不按键移动时悬停态正确刷新（宿主合成被动 `POINTER_MOVE`，释放后清除残留）；新建禁用控件首帧直接显示禁用色，不再闪 80ms 过渡；新增 `SceneBuilder.preferredGuiScale(int)` 单界面 GUI 缩放作用域（不影响其他界面）。Showcase 24 页，32 个控件。
 
 版本号含义见 [版本号规则](Versioning)。
 

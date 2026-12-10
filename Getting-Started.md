@@ -67,6 +67,20 @@ SceneBuilder.create(SizeToken.MODAL_W_MD, SizeToken.MODAL_H_MD)
 
 `SceneBuilder` 的 `padding(Space)` / `gap(Space)` 只在根场景与嵌套容器中使用 Token，不要传裸像素。
 
+## 单界面 GUI 缩放
+
+复杂固定画布（例如 800×450）可以只为当前界面锁定 GUI scale，避免在原版 GUI Scale 3/4 下被迫等比缩到非整数倍：
+
+```java
+return SceneBuilder.create(800f, 450f)
+        .preferredGuiScale(2) // 0 = 跟随原版/全局 override
+        .label("Fixed canvas")
+        .button("OK", ButtonVariant.PRIMARY, ControlSize.MD, () -> {})
+        .build();
+```
+
+`HiOreHost` 只在该界面的布局、渲染、命中与 PIP 路径应用这个 scale，不影响其他 Mod 的界面。多宿主场景不要用进程级 `OreGuiScale.setOverride` 固定单个界面。
+
 ## 事件
 
 控件的回调直接内联：
