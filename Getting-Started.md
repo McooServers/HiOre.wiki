@@ -67,6 +67,8 @@ SceneBuilder.create(SizeToken.MODAL_W_MD, SizeToken.MODAL_H_MD)
 
 `SceneBuilder` 的 `padding(Space)` / `gap(Space)` 只在根场景与嵌套容器中使用 Token，不要传裸像素。
 
+开发版新增 `fitMargin(Space.SM)` 和 `box(SizeToken, SizeToken, content)`。场景尺寸优先选用 `SceneSize` 或 `SizeToken`。原有浮点画布尺寸、自动布局和数值状态入口保持兼容。图标按钮的主题配置见 [基础组件](Components-Basic)。
+
 ## 单界面 GUI 缩放
 
 复杂固定画布（例如 800×450）可以只为当前界面锁定 GUI scale，避免在原版 GUI Scale 3/4 下被迫等比缩到非整数倍：

@@ -46,6 +46,20 @@
 - 两种模式：内置 `IconKey` 点阵，或外部纹理 id（缺失/非法时静默占位并限频日志）。
 - `setActive(true)` 使用 `ACCENT_DEFAULT`；`setIconColor/setHoverColor` 改色；`setHitPadding` 扩大命中。
 
+开发版新增 Token 重载，尚未发布。若使用外部纹理，在派生主题上配置资源路径。
+
+```java
+var theme = OreTokens.DARK.derive()
+        .override(AssetKey.ICON_BUTTON_TEXTURE, "mymod:textures/gui/icon.png")
+        .build();
+var scene = SceneBuilder.create(SceneSize.MEDIUM).theme(theme)
+        .iconButton(OreIcons.MENU, SizeToken.ICON_LG, this::openMenu)
+        .iconButton(AssetKey.ICON_BUTTON_TEXTURE, SizeToken.ICON_MD, this::run)
+        .build();
+```
+
+同一主题的按钮共享该纹理键。直接构造按钮时可用 `setTexture(AssetKey.ICON_BUTTON_TEXTURE)` 切换纹理，用 `setHitPadding(Space.XS)` 调整命中区域。旧版整数尺寸和字符串入口保留。
+
 ### OreSurface
 
 ```java
