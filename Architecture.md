@@ -47,7 +47,7 @@ input → update(dt) → layout（仅脏节点） → extract（提交渲染状�
 
 - 控件只在 `update` 中推进状态。
 - 布局只在脏标记后计算；不会每帧全树重算。
-- `extract` 只提交图元，不修改状态、不触发布局、不分配对象。
+- 控件绘制只提交图元。请在更新或布局阶段准备文本与几何数据，避免在绘制时修改状态、触发布局或创建临时对象。原版客户端记录渲染状态仍会产生分配。
 - 所有 `push*` 必须配对 `pop*`，退出时恢复裁剪、矩阵、透明度和 pipeline。
 
 ## 宿主生命周期
@@ -56,7 +56,7 @@ input → update(dt) → layout（仅脏节点） → extract（提交渲染状�
 
 1. 按 Screen identity 去重；
 2. 在 `Screen.init` 时挂载；
-3. 在 `beforeExtract` 中驱动 layout/update；
+3. 开发版在 `beforeExtract` 中先更新一次，再布局并按当前边界刷新悬停。挂载与 resize 只布局，不额外推进时间。
 4. 输入进入 `ComponentTree`；
 5. 窗口 resize 后重绑 tick 与 remove 钩子；
 6. Screen 移除时调用 `unmount()`。
