@@ -2,6 +2,25 @@
 
 游戏对象控件只持有句柄接口，不把 `ItemStack`、`FluidStack`、`Entity` 泄漏到公开 API。原生对象由 adapter 还原并渲染。
 
+## 在场景中绑定真实对象（开发版，尚未发布）
+
+在客户端已有玩家时构建场景。以下示例中的 `client` 为 Minecraft 客户端实例，三个 Fabric26 句柄来自 `dev.hiore.adapter262`。
+
+```java
+var item = new Fabric26ItemHandle(new ItemStack(Items.DIAMOND, 7));
+var water = new Fabric26FluidHandle(Identifier.withDefaultNamespace("block/water_still"), -1);
+var scene = SceneBuilder.create(SceneSize.MEDIUM)
+        .itemSlot(item)
+        .itemGrid(2, List.of(item, new Fabric26ItemHandle(ItemStack.EMPTY)))
+        .fluidSlot(water, 0.5f)
+        .entityPreview(new Fabric26EntityHandle(client.player))
+        .build();
+```
+
+- `itemSlot(style, item)` 可指定槽位样式。网格构建时复制列表顺序，保留句柄引用，调用 `item.setStack(...)` 可更新共用该句柄的槽位。
+- 纯数量参数只提供计数与耐久。纯液位参数和缺失贴图使用主题填充，零液位不提交贴图。
+- 无参 `entityPreview()` 保留空预览框。实体按包围盒适配框内区域。自定义模型仍由接入方实现并注册 PIP 渲染器。
+
 ## OreItemSlot
 
 ```java
@@ -36,7 +55,7 @@ slot.setItem(new Fabric26ItemHandle(new ItemStack(Items.DIAMOND, 16)));
 .fluidSlot(0.6f)
 ```
 
-- 绑定 `IFluidHandle`；液体 sprite 裁剪 + 左侧边框内侧刻度。
+- 绑定 `IFluidHandle`；液体 sprite 按液位从底部填充 + 左侧边框内侧刻度。
 - 直接构造：`setFluid(handle)`、`setLevel(0..1)`。
 - 流体纹理由 adapter 提供；不要在业务层直接 blit。
 
