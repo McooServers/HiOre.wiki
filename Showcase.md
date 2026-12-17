@@ -66,3 +66,8 @@ HiOreOfficialExample+<short-commit>-26.2.jar
 ```
 
 Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接入请依赖 `hiore-adapter-262` 与公开 components API。
+## 手动验收（开发版）
+
+在源码仓库根目录双击 run-hiore-acceptance-scale2.bat 或 run-hiore-acceptance-scale3.bat 打开验收页。run-hiore-resize-test.bat 自动调整窗口、关闭并重开场景，结束后恢复启动窗口尺寸。三个脚本都保留客户端，回到标题界面按 F8 可重新打开对应测试页，测试结束后手动退出游戏。
+
+使用 Gradle 时，手动验收传入 `-PhioreAcceptance=true`。自动化 Resize 仍可使用 `-PhioreSmoke=true -PhioreScene=true -PhioreResizeTest=true` 在完成后退出。
