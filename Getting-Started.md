@@ -101,6 +101,19 @@ return SceneBuilder.create(800f, 450f)
 - 需要提前销毁时调用 `host.unmount()`。
 - 不要在 `render` 中修改控件状态或触发布局；业务状态应在 tick/事件回调中推进。
 
+## HUD 与宿主输入（开发版，尚未发布）
+
+需要世界内常驻信息时，在客户端线程挂载一次，保存返回的句柄。在退出世界或关闭功能时调用 `unmount()`。
+
+```java
+HiOreHost hud = HiOreHost.mountHud(SceneBuilder.create(SceneSize.MEDIUM)
+        .label("Status").build());
+// 功能关闭时
+hud.unmount();
+```
+
+HUD 在聊天层前绘制，不接管键鼠或输入法。每次挂载都会创建独立实例。交互表单请使用 `HiOreHost.mount(screen, scene)`，同一 Screen 重复挂载会复用实例。场景初始不抢焦点。点击控件或按 Tab 可进入场景，未消费的事件会继续交给 Screen。场景消费按下后，同一按钮的拖动与释放也由场景处理。
+
 ## 运行演示
 
 ```bash

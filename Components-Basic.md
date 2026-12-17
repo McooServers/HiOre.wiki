@@ -131,7 +131,7 @@
 ```
 
 - `InputValidation`：`TEXT`、`INT`、`FLOAT`、`SEARCH`。
-- 输入后端由 adapter 托管原版 `EditBox`，支持中文 IME、选区、剪贴板、撤销。
+- 开发版（尚未发布）通过 `HiOreHost.mount(screen, scene)` 为 `SceneBuilder.textField` 的 TEXT、SEARCH 字段分别创建原版 `EditBox`。原版处理预编辑和提交，组件同步文本与光标。失焦或卸载时，若先前的宿主控件仍在 Screen 中则恢复其焦点。INT、FLOAT 保留本地校验。HUD 仅展示。
 - 只会绘制 HiOre 外观；不要自行创建原版输入框绕过主题。
 
 ### OreSpinner
