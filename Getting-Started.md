@@ -67,7 +67,7 @@ SceneBuilder.create(SizeToken.MODAL_W_MD, SizeToken.MODAL_H_MD)
 
 `SceneBuilder` 的 `padding(Space)` / `gap(Space)` 只在根场景与嵌套容器中使用 Token，不要传裸像素。
 
-开发版新增 `fitMargin(Space.SM)` 和 `box(SizeToken, SizeToken, content)`。场景尺寸优先选用 `SceneSize` 或 `SizeToken`。原有浮点画布尺寸、自动布局和数值状态入口保持兼容。图标按钮的主题配置见 [基础组件](Components-Basic)。
+本版新增 `fitMargin(Space.SM)` 和 `box(SizeToken, SizeToken, content)`。场景尺寸优先选用 `SceneSize` 或 `SizeToken`。原有浮点画布尺寸、自动布局和数值状态入口保持兼容。图标按钮的主题配置见 [基础组件](Components-Basic)。
 
 ## 单界面 GUI 缩放
 
@@ -103,7 +103,7 @@ return SceneBuilder.create(800f, 450f)
 - 需要提前销毁时调用 `host.unmount()`。
 - 不要在 `render` 中修改控件状态或触发布局；业务状态应在 tick/事件回调中推进。
 
-## HUD 与宿主输入（开发版，尚未发布）
+## HUD 与宿主输入
 
 需要世界内常驻信息时，在客户端线程挂载一次，保存返回的句柄。在退出世界或关闭功能时调用 `unmount()`。
 

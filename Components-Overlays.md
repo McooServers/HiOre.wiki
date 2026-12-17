@@ -4,7 +4,7 @@ HiOre 的浮层由 `OverlayManager` 统一管理，层级从低到高：内容�
 
 ## OreModal
 
-**开发版（尚未发布）**　`SceneBuilder.modal(...)` 实例化后自动进入浮层栈，不占用普通布局空间。弹窗和切换抽屉按打开顺序叠放，只有最上层接收输入。自定义弹窗中的下拉菜单展开时，第一次按 Esc 关闭菜单，第二次关闭弹窗。
+**自 26.56.79 起**　`SceneBuilder.modal(...)` 实例化后自动进入浮层栈，不占用普通布局空间。弹窗和切换抽屉按打开顺序叠放，只有最上层接收输入。自定义弹窗中的下拉菜单展开时，第一次按 Esc 关闭菜单，第二次关闭弹窗。
 
 ```java
 .modal(ModalSize.DIALOG_MD, "Confirm", "Apply these settings?")

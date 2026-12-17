@@ -2,7 +2,7 @@
 
 游戏对象控件只持有句柄接口，不把 `ItemStack`、`FluidStack`、`Entity` 泄漏到公开 API。原生对象由 adapter 还原并渲染。
 
-## 在场景中绑定真实对象（开发版，尚未发布）
+## 在场景中绑定真实对象
 
 在客户端已有玩家时构建场景。以下示例中的 `client` 为 Minecraft 客户端实例，三个 Fabric26 句柄来自 `dev.hiore.adapter262`。
 

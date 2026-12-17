@@ -52,7 +52,7 @@
 
 ## OreDropdown
 
-**开发版（尚未发布）**　按 Esc 收起菜单后，`isOpen()` 返回 `false`，单击即可再次展开。在自定义弹窗内，菜单按内容视口定位，窗口大小改变后会重新定位。
+**自 26.56.79 起**　按 Esc 收起菜单后，`isOpen()` 返回 `false`，单击即可再次展开。在自定义弹窗内，菜单按内容视口定位，窗口大小改变后会重新定位。
 
 ```java
 .dropdown(DropdownSize.STANDARD, "Option A", "Option B", "Option C")

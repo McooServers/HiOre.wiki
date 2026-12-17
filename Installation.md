@@ -10,7 +10,7 @@
 
 ## 方式 A：独立前置 mod（推荐给整合包与展示）
 
-1. 打开 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases)，下载 **`hiore-26.53.62+26.2.jar`**。
+1. 打开 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases)，下载 **`hiore-26.56.79+26.2.jar`**。
 2. 把 jar 放入 Minecraft 实例的 `mods/` 目录。
 3. 安装对应版本的 Fabric API。
 4. 启动客户端。
@@ -36,7 +36,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation "dev.hiore:hiore-adapter-262:26.53.62+26.2"
+    modImplementation "dev.hiore:hiore-adapter-262:26.56.79+26.2"
 }
 ```
 
@@ -48,8 +48,8 @@ dependencies {
 
 Releases 中同时提供：
 
-- **`hiore-26.53.62+26.2.jar`**：独立前置 mod（唯一内嵌 `hiore-adapter-262` 与四个模块的包）。
-- **`HiOreOfficialExample+<short-commit>-26.2.jar`**：HiOre Official Example，轻量展示 add-on，本身不内嵌任何模块，**必须与上面的独立前置 mod 一起安装**，打开后可直接浏览 24 页、32 个控件。
+- **`hiore-26.56.79+26.2.jar`**：独立前置 mod（唯一内嵌 `hiore-adapter-262` 与四个模块的包）。
+- **`HiOreOfficialExample+3c3dfdb-26.2.jar`**：HiOre Official Example，轻量展示 add-on，本身不内嵌任何模块，**必须与上面的独立前置 mod 一起安装**，打开后可直接浏览 24 页、32 个控件。
 
 演示 mod 只用于展示与验收，不是运行时前置。它通过 `fabric.mod.json` 声明依赖 `hiore`，与前置 mod 配合安装即可；因为展示包不再内嵌模块，两者不会重复类。
 

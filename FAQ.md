@@ -2,8 +2,8 @@
 
 ### 应该下载哪个 jar？
 
-- 给整合包/客户端使用：`hiore-26.53.62+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
-- 想看全部控件：再额外下载 `HiOreOfficialExample+<short-commit>-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
+- 给整合包/客户端使用：`hiore-26.56.79+26.2.jar`（独立前置 mod，唯一内嵌全部模块的包）。
+- 想看全部控件：再额外下载 `HiOreOfficialExample+3c3dfdb-26.2.jar`（Showcase，轻量 add-on，依赖前置 mod，本身不内嵌模块）。
 
 两者**一起安装**：前置提供库，展示包提供界面，不会重复类。
 

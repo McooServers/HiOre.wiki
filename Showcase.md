@@ -7,10 +7,10 @@ HiOre Official Example 是 HiOre 的示例与展示 mod，覆盖全部 32 个控
 从 GitHub Releases 下载：
 
 ```text
-HiOreOfficialExample+<short-commit>-26.2.jar
+HiOreOfficialExample+3c3dfdb-26.2.jar
 ```
 
-放入 `mods/`，并**同时安装独立前置 mod `hiore-26.53.62+26.2.jar`**。展示包本身不内嵌 `hiore-adapter-262` 与 `core/layout/theme/components`，它声明依赖 `hiore`，由前置 mod 提供这些模块。
+放入 `mods/`，并**同时安装独立前置 mod `hiore-26.56.79+26.2.jar`**。展示包本身不内嵌 `hiore-adapter-262` 与 `core/layout/theme/components`，它声明依赖 `hiore`，由前置 mod 提供这些模块。
 
 > 两个包都是必需的：前置 mod 提供库与 adapter，展示包只提供 Showcase 界面。二者不会重复内嵌模块，也不会冲突。
 
@@ -66,7 +66,7 @@ HiOreOfficialExample+<short-commit>-26.2.jar
 ```
 
 Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接入请依赖 `hiore-adapter-262` 与公开 components API。
-## 手动验收（开发版）
+## 手动验收（源码仓库）
 
 在源码仓库根目录双击 run-hiore-acceptance-scale2.bat 或 run-hiore-acceptance-scale3.bat，两个交互页面会保留到手动退出。回到标题页按 F8 可重开。
 

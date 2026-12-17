@@ -30,7 +30,7 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 两种使用方式
 
-1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.53.62+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
+1. **独立前置 mod**：从 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases) 下载 `hiore-26.56.79+26.2.jar`，放入 `mods/`；jar 内嵌 `core/layout/theme/components`。
 2. **源码 / Maven**：克隆仓库，`publishToMavenLocal` 后用 `modImplementation` 依赖 adapter；四个纯 Java 模块通过 POM 传递。
 
 详见 [安装](Installation) 与 [接入](Getting-Started)。
@@ -54,9 +54,9 @@ HiOre 是面向 **Minecraft Java Edition 26.2**（Fabric）的客户端 UI 前�
 
 ## 当前版本
 
-当前发布版本：**26.53.62+26.2**
+当前发布版本：**26.56.79+26.2**
 
-上一版本：**26.52.60+26.2**。本版修复：鼠标不按键移动时悬停态正确刷新（宿主合成被动 `POINTER_MOVE`，释放后清除残留）；新建禁用控件首帧直接显示禁用色，不再闪 80ms 过渡；新增 `SceneBuilder.preferredGuiScale(int)` 单界面 GUI 缩放作用域（不影响其他界面）。Showcase 24 页，32 个控件。
+上一版本为 26.53.62+26.2。本次新增只读 HUD、游戏对象绑定、图标与布局 Token 接入，修复嵌套浮层、输入、滚动和裁剪问题。Showcase 24 页，32 个控件。
 
 版本号含义见 [版本号规则](Versioning)。
 

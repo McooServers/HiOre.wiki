@@ -56,7 +56,7 @@ input → update(dt) → layout（仅脏节点） → extract（提交渲染状�
 
 1. 按 Screen identity 去重；
 2. 在 `Screen.init` 时挂载；
-3. 开发版在 `beforeExtract` 中先更新一次，再布局并按当前边界刷新悬停。挂载与 resize 只布局，不额外推进时间。
+3. 宿主在 `beforeExtract` 中先更新一次，再布局并按当前边界刷新悬停。挂载与 resize 只布局，不额外推进时间。
 4. 输入进入 `ComponentTree`；
 5. 窗口 resize 后重绑 tick 与 remove 钩子；
 6. Screen 移除时调用 `unmount()`。
