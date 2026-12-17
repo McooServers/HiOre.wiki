@@ -35,7 +35,7 @@
 
 ## 版本审计口径
 
-**[26.56.79+26.2](https://github.com/GeminiAlpha-1/HiOre/releases/tag/v26.56.79%2B26.2)（已发布） · 功能 56 / 修复 79**
+**[26.56.79+26.2](https://github.com/McooServers/HiOre/releases/tag/v26.56.79%2B26.2)（已发布） · 功能 56 / 修复 79**
 
 - 新增 3 项能力，包括只读 HUD 挂载、场景真实游戏对象绑定、图标与布局 Token 接入。旧版已记录的累计数 53 加 3 得 56。
 - 渲染状态 2 项，修复裁剪退栈和物品矩阵恢复。

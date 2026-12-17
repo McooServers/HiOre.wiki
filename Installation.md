@@ -10,7 +10,7 @@
 
 ## 方式 A：独立前置 mod（推荐给整合包与展示）
 
-1. 打开 [GitHub Releases](https://github.com/GeminiAlpha-1/HiOre/releases)，下载 **`hiore-26.56.79+26.2.jar`**。
+1. 打开 [GitHub Releases](https://github.com/McooServers/HiOre/releases)，下载 **`hiore-26.56.79+26.2.jar`**。
 2. 把 jar 放入 Minecraft 实例的 `mods/` 目录。
 3. 安装对应版本的 Fabric API。
 4. 启动客户端。
@@ -22,7 +22,7 @@
 适合需要调试源码、改主题或做二次分发的开发环境。
 
 ```bash
-git clone https://github.com/GeminiAlpha-1/HiOre.git
+git clone https://github.com/McooServers/HiOre.git
 cd HiOre
 ./gradlew publishToMavenLocal
 ```
