@@ -43,15 +43,17 @@
 IconKey bolt = IconKey.of("example:bolt");
 IconRegistry.registerSvg(bolt, """
         <svg viewBox="0 0 24 24">
-          <path d="M14 1 3 14H10L9 23 21 9H14Z"/>
+          <path fill="currentColor" d="M14 1 3 14H10L9 23 21 9H14Z"/>
         </svg>
         """);
 sceneBuilder.icon(bolt, SizeToken.ICON_LG);
 ```
 
 - 可复用同一个键调用 `iconButton`。传入源码字符串，不传文件名或 URL。使用 viewBox 或正宽高。支持 path（含曲线、弧）、g、rect、circle、ellipse、line、polygon、polyline、填充和描边。
-- 在注册时借助 JDK java.desktop 离屏栅格化为 32×32 单色点阵。实际颜色由主题提供。细线可能丢失，大尺寸保留点阵边缘。不同颜色会合并。
-- 仅支持静态子集，拒绝脚本、外部资源、transform、CSS、渐变和动画。请先展开变换和样式。无效输入或同键不同位图会抛出 IllegalArgumentException。按模组命名空间管理键，不要逐帧注册。
+- 注册时保存矢量路径。客户端按目标物理像素抗锯齿绘制并缓存，缩放变化时从路径重新生成。首次显示需等待客户端准备纹理。单边上限 4096 像素。
+- 工作室 Logo 可使用 `sceneBuilder.icon(logo, SizeToken.LOGO_LG)`，LOGO_SM、MD、LG 为 32、64、128 个 GUI 单位。多色图形推荐 #RGB、#RGBA、#RRGGBB、#RRGGBBAA。默认填充黑色，主题图标请显式使用 currentColor。支持分组变换与填充、描边透明度。
+
+- 使用静态 SVG 子集。文字请先转路径，CSS 请展开为属性，渐变、滤镜、遮罩、外链、脚本和动画不支持。组透明度按各图形计算。无效输入或相同键注册不同源码会抛出 IllegalArgumentException。SVG 与点阵共享键空间，用 getSvg 查询矢量文档。
 
 ### OreIconButton
 
