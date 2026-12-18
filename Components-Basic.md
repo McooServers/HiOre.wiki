@@ -35,6 +35,24 @@
 - `IconSpec.ofStrings("..##....", ...)` 自动推断网格；非法行宽会被拒绝。
 - 16/32 大图标按行游程提交；不要在高密度列表中大量使用 32×32。
 
+#### 本地 SVG 图标（开发版）
+
+使用 `dev.hiore.components.IconRegistry` 在客户端初始化时一次性注册本地 SVG 源码。该入口尚未随 `26.56.79+26.2` 发布。
+
+```java
+IconKey bolt = IconKey.of("example:bolt");
+IconRegistry.registerSvg(bolt, """
+        <svg viewBox="0 0 24 24">
+          <path d="M14 1 3 14H10L9 23 21 9H14Z"/>
+        </svg>
+        """);
+sceneBuilder.icon(bolt, SizeToken.ICON_LG);
+```
+
+- 可复用同一个键调用 `iconButton`。传入源码字符串，不传文件名或 URL。使用 viewBox 或正宽高。支持 path（含曲线、弧）、g、rect、circle、ellipse、line、polygon、polyline、填充和描边。
+- 在注册时借助 JDK java.desktop 离屏栅格化为 32×32 单色点阵。实际颜色由主题提供。细线可能丢失，大尺寸保留点阵边缘。不同颜色会合并。
+- 仅支持静态子集，拒绝脚本、外部资源、transform、CSS、渐变和动画。请先展开变换和样式。无效输入或同键不同位图会抛出 IllegalArgumentException。按模组命名空间管理键，不要逐帧注册。
+
 ### OreIconButton
 
 ```java
@@ -102,6 +120,8 @@ var scene = SceneBuilder.create(SceneSize.MEDIUM).theme(theme)
 ```
 
 直接构造时用 `setOn(boolean)`（不触发回调）、`setOnChanged(Consumer<Boolean>)` 注册交互回调。与 `ChoiceBox` 不同，Toggle 是开关而不是多选项。
+
+开发版提供 `OreTokens.DARK.derive().toggleAppearance(ToggleAppearance.ROUNDED).build()`。在挂载时传入主题即可单独选择 ORE、FLAT 或 ROUNDED。开关操作、声音和键盘焦点语义保持一致。
 
 ### OreChoiceBox
 
