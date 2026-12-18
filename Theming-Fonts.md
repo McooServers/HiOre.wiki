@@ -54,7 +54,22 @@ HiOreHost.mount(screen, scene, theme);
 
 - `ORE` 为默认值，保留像素立体按钮和 HERO 阴影。
 - `FLAT` 使用矩形底色。`ROUNDED` 使用主题的 `Radius.LG`。两者的文字均按完整高度居中，GHOST 仅在悬停、按压时显示底色。
-- 外观只影响 `OreButton`。按钮用途仍由 `ButtonVariant` 决定，状态色、焦点、键鼠与音效契约不变。`derive()` 继承外观。请在挂载前选择主题，现有页面不会自动换肤。
+- 外观只影响 `OreButton`。按钮用途仍由 `ButtonVariant` 决定，状态色、焦点、键鼠与音效契约不变。`derive()` 继承外观。挂载时选择初始主题，运行中可以显式切换兼容的主题。
+
+## 表单主题与运行中切换（开发版）
+
+以下 API 尚未随 `26.56.79+26.2` 发布。默认沿用 `OreTokens.DARK`。Modern 提供蓝色直角表单，Soft 提供紫色圆角表单和开关弹簧过渡。覆盖面板、卡片、工具栏、凹槽、按钮、开关、选择框、滑块和输入框，其他组件仍可能保留 Ore 结构。
+
+```java
+HiOreHost host = HiOreHost.mount(screen, scene, OreTokens.MODERN);
+// 在客户端线程的事件回调中切换，保留原组件实例和焦点。
+host.setTheme(OreTokens.SOFT);
+host.setTheme(OreTokens.SOFT.derive().reducedMotion(true).build());
+```
+
+- `setTheme` 要求间距、尺寸、描边、排版、资源和音效映射兼容。变更这些配置需要重新挂载，不兼容的切换会抛出 IllegalArgumentException，原主题不变。
+- `formAppearance(FormAppearance.FLAT)` 可单独覆盖表单和容器，按钮与开关仍可独立指定外观。
+- `reducedMotion(true)` 使按钮状态过渡与开关滑动即时完成。圆角开关响应用户输入时可以中途反向，程序赋值直接到位且不触发交互回调。
 
 ## 状态样式
 
