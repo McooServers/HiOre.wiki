@@ -176,3 +176,8 @@ OreGuiScale.setOverride(2);
 ### 遇到问题怎么反馈？
 
 在 GitHub Issues 提供：Minecraft/Fabric 版本、HiOre 版本、是否使用独立前置 mod、复现步骤、`latest.log` 与截图。涉及视觉问题时请标注具体控件与 GUI scale。
+## 开发版 · 聚合页快捷键
+
+以上快捷键行为适用于已发布的 26.56.79+26.2。开发版在游戏内没有打开其他界面时，使用同一按键直接打开模组中心。左侧抽屉仍只显示主动注册的可用页面。
+
+在 Fabric 元数据的 `depends` 中声明 `hiore` 即可被发现。客户端初始化时可调用 `HiOreModCatalog.registerLauncher(modId, opener)` 提供入口，无需单独绑定按键。已有切换项可使用 `modId:页面名` 归入同一卡片，独立 launcher 优先。没有入口时仅允许收藏。收藏按模组 ID 保存至 `config/hiore-favorites.txt`。

@@ -80,3 +80,8 @@ host.openModSwitcher("hiore:showcase");
 - 键盘只消费显式绑定键；`Esc` 只关闭 HiOre 的最上层浮层。
 - 渲染中不要修改浮层状态；状态推进放在 update/事件回调。
 - 浮层渲染、输入、update 都按 entry 隔离，单个浮层异常不会中断整帧。
+## 开发版 · 聚合页快捷键
+
+以上快捷键行为适用于已发布的 26.56.79+26.2。开发版在游戏内没有打开其他界面时，使用同一按键直接打开模组中心。左侧抽屉仍只显示主动注册的可用页面。
+
+在 Fabric 元数据的 `depends` 中声明 `hiore` 即可被发现。客户端初始化时可调用 `HiOreModCatalog.registerLauncher(modId, opener)` 提供入口，无需单独绑定按键。已有切换项可使用 `modId:页面名` 归入同一卡片，独立 launcher 优先。没有入口时仅允许收藏。收藏按模组 ID 保存至 `config/hiore-favorites.txt`。

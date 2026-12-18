@@ -73,3 +73,7 @@ Showcase 与 SceneDemo 都是开发示例，不是稳定的第三方 API；接�
 第三项收起再展开 General，检查上方文字和边框是否稳定。第四项点击 row 01，再按 PgDn、PgUp。列表右侧的短滑块应变亮并随翻页移动，拖到底部可见 row 12。最右侧的长滑块控制外层页面。
 
 run-hiore-resize-test.bat 自动调整窗口、关闭并重开场景。成功后游戏与脚本自动退出，失败时脚本暂停显示错误。
+
+## 开发版 · 聚合页验收
+
+运行 `./gradlew :hiore-official-example:runClient -PhioreHub=true`。点击官方示例卡片打开 Showcase，Esc 返回聚合页。在标题画面按 F8 可重新进入。仅声明依赖的测试模组可用于验证无入口收藏。

@@ -1,6 +1,6 @@
 # 组件总览
 
-HiOre 共 **32 个控件**（v1 20 + v2 10 + E 扩展 2：`OreIconButton`、`OreModSwitcherDrawer`）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
+已发布版共 **32 个控件**（v1 20 + v2 10 + E 扩展 2：`OreIconButton`、`OreModSwitcherDrawer`）。全部通过 `SceneBuilder` 可达；需要更细粒度控制时，也可以直接构造对应的 `Ore*` 类并加入 `ComponentTree`。
 
 > E1–E6 扩展（`26.52.57+26.2`）在不破坏既有 API 的前提下新增：布局定位/`wrap`/`OreBox` 容器、`FitPolicy` 等比自适应、`OreModal` 自定义内容与多层弹窗栈、`OreItemSlot` 单数与动态数量色、`OreIconButton`、跨模组切换器。`OreBox` 为无绘制布局容器，不计入控件（同 `OreLayoutGroup`）。
 
@@ -103,3 +103,7 @@ SceneBuilder.create(SceneSize.LARGE)
 `LayoutStyle`（E1）新增 `position(Position)`、`wrap(Wrap)`、`inset/left/top/right/bottom`、`maxWidth/maxHeight`、`flexShrink`、`margin`；`SceneBuilder.create(float,float)` 支持任意基准尺寸。
 
 > 需要固定某个界面的 GUI scale 时用 `SceneBuilder.preferredGuiScale(int)`（`0` 跟随原版/全局；自 `26.53.62+26.2` 起），`HiOreHost` 只在当前界面的布局/渲染/输入/PIP 作用域内生效。
+
+## 开发版 · 模组中心
+
+新增第 33 个控件 `OreToolCard`。整卡响应打开，右上星标独立响应收藏。没有入口的卡片仍可收藏。使用 `dev.hiore.components.scene.ToolHubScene.create(source, labels, close)` 组合双列目录。数据源返回收藏优先的 Tool 列表，切换筛选或收藏时重新读取。画布按 16:9 等比适配窗口。
