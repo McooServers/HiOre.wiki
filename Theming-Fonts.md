@@ -36,6 +36,26 @@ OreTheme theme = OreTokens.DARK.derive()
 
 颜色/字体/资源覆盖使用对应的 `override(ColorRole, int)`、`override(TypeRole, TypeStyle)`、`override(AssetKey, String)`。第三方 mod 优先注册自己的 Token 变体，不要在业务界面写裸色值。
 
+## 按钮外观（开发版）
+
+此入口尚未随 `26.56.79+26.2` 发布。使用开发版时，将派生主题传入新挂载的页面即可复用相同的场景描述与回调。
+
+```java
+import dev.hiore.theme.ButtonAppearance;
+import dev.hiore.theme.OreTheme;
+import dev.hiore.theme.OreTokens;
+
+// 在页面创建代码中
+OreTheme theme = OreTokens.DARK.derive()
+        .buttonAppearance(ButtonAppearance.ROUNDED)
+        .build();
+HiOreHost.mount(screen, scene, theme);
+```
+
+- `ORE` 为默认值，保留像素立体按钮和 HERO 阴影。
+- `FLAT` 使用矩形底色。`ROUNDED` 使用主题的 `Radius.LG`。两者的文字均按完整高度居中，GHOST 仅在悬停、按压时显示底色。
+- 外观只影响 `OreButton`。按钮用途仍由 `ButtonVariant` 决定，状态色、焦点、键鼠与音效契约不变。`derive()` 继承外观。请在挂载前选择主题，现有页面不会自动换肤。
+
 ## 状态样式
 
 - 按钮状态由 `OreTheme.state(ButtonVariant, ControlState)` 提供。
