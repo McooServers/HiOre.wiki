@@ -185,3 +185,5 @@ OreGuiScale.setOverride(2);
 ## 可以直接用 Vue 编写已发布版本的界面吗？
 
 当前发布版请使用 Java SceneBuilder。开发示例 Preset.vue 仅用于验证 Vue 3 单文件组件与原生控件的绑定，支持单层表单中的标签、输入框、开关和按钮。保存只更新本页状态，关闭后清空。示例依赖独立开发环境，常规安装无需 Node 或 GraalJS。暂未支持 CSS 和 TypeScript 静态类型检查。
+
+在已配置编译依赖的开发工作区，给 Vue 表单探针追加 `-PhioreVueLive=true` 可监听 Preset.vue。保存文案或事件处理改动后会保留当前输入和开关，其他 Vue 状态重新初始化。模板编译错误会在日志中输出 JSON。改变节点数量、类型或样式角色后需重启预览。
