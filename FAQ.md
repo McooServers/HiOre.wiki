@@ -181,3 +181,7 @@ OreGuiScale.setOverride(2);
 以上快捷键行为适用于已发布的 26.56.79+26.2。开发版在游戏内没有打开其他界面时，使用同一按键直接打开模组中心。左侧抽屉仍只显示主动注册的可用页面。
 
 在 Fabric 元数据的 `depends` 中声明 `hiore` 即可被发现。客户端初始化时可调用 `HiOreModCatalog.registerLauncher(modId, opener)` 提供入口，无需单独绑定按键。已有切换项可使用 `modId:页面名` 归入同一卡片，独立 launcher 优先。没有入口时仅允许收藏。收藏按模组 ID 保存至 `config/hiore-favorites.txt`。
+
+## 可以直接用 Vue 编写已发布版本的界面吗？
+
+当前发布版请使用 Java SceneBuilder。开发示例 Preset.vue 仅用于验证 Vue 3 单文件组件与原生控件的绑定，支持单层表单中的标签、输入框、开关和按钮。保存只更新本页状态，关闭后清空。示例依赖独立开发环境，常规安装无需 Node 或 GraalJS。暂未支持 CSS 和 TypeScript 静态类型检查。
