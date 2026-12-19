@@ -189,3 +189,5 @@ OreGuiScale.setOverride(2);
 在已配置编译依赖的开发工作区，给 Vue 表单探针追加 `-PhioreVueLive=true` 可监听 Preset.vue。支持增删、重排控件和切换分组方向。为 input 和 toggle 指定唯一且稳定的静态 id，刷新时按相同类型和 id 恢复输入值与开关状态。其他 Vue 状态重新初始化。模板编译错误保留原页面，日志输出 JSON。
 
 在开发示例的 `<form theme="modern">` 中可将主题改为 `ore` 或 `soft`，省略时使用 `modern`。仅接受静态主题名。使用 `node hiore-official-example/src/vueProbe/compile-sfc.cjs --diagnose` 可在配置好 Vue 编译依赖的工作区读取主题、控件和源码位置，无需运行页面脚本。客户端日志的 `hiore.live/1` 记录刷新状态和生效版本。
+
+开发示例支持 `<input id="name" v-model="name" />` 和 `<toggle id="enabled" v-model="enabled" />`。在 TypeScript 的 script setup 中用 `const name = ref('')` 和 `const enabled = ref(true)` 声明，ref 从 vue 具名导入。仅支持直接绑定变量，暂不支持修饰符和对象路径。需要自定义处理时可沿用 :value 搭配 @input 或 @change，同一控件只能选一种写法。
