@@ -58,7 +58,7 @@ HiOreHost.mount(screen, scene, theme);
 
 ## 表单主题与运行中切换（开发版）
 
-以下 API 尚未随 `26.56.79+26.2` 发布。默认沿用 `OreTokens.DARK`。Modern 提供蓝色直角表单，Soft 提供紫色圆角表单和开关弹簧过渡。覆盖面板、卡片、工具栏、凹槽、按钮、开关、选择框、滑块和输入框，其他组件仍可能保留 Ore 结构。
+以下 API 尚未随 `26.56.79+26.2` 发布。默认沿用 `OreTokens.DARK`。Modern 提供蓝色直角表单，Soft 提供紫色圆角表单与弹簧动效。已覆盖面板、卡片、工具栏、凹槽、按钮、开关、选择框、滑块、输入框（`FLAT`/`ROUNDED` 水平内边距 6px，`Soft` 下 `SURFACE_SUNKEN` `#131020` 与 `ACCENT_DEFAULT` 底线），以及复合与辅助控件（`OreTabs`、`OreToolCard`、`OreScrollPane`、`OreDropdown`、`OreModal`、`OreToast`、`OreTooltip`、`OreContextMenu`、`OreAccordion`、`OreProgressBar`）。
 
 ```java
 HiOreHost host = HiOreHost.mount(screen, scene, OreTokens.MODERN);
@@ -69,7 +69,7 @@ host.setTheme(OreTokens.SOFT.derive().reducedMotion(true).build());
 
 - `setTheme` 要求间距、尺寸、描边、排版、资源和音效映射兼容。变更这些配置需要重新挂载，不兼容的切换会抛出 IllegalArgumentException，原主题不变。
 - `formAppearance(FormAppearance.FLAT)` 可单独覆盖表单和容器，按钮与开关仍可独立指定外观。
-- `reducedMotion(true)` 使按钮状态过渡与开关滑动即时完成。圆角开关响应用户输入时可以中途反向，程序赋值直接到位且不触发交互回调。
+- `reducedMotion(true)` 使按钮状态过渡、圆角开关/滑块滑动与 Tab 活动指示条即时完成。圆角开关、滑块与 Tab 指示条响应用户输入时可以中途反向，程序赋值直接到位且不触发交互回调。
 
 ## 状态样式
 

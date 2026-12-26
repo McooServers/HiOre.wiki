@@ -72,6 +72,9 @@
 | `sidebar` | 横向面板：左侧 Card（垂直 Ghost Button）+ 右侧内容 Card |
 | `singlePage` | ScrollPane 包裹纵向 sections（Card + Heading + Divider） |
 | `columns` | 横向面板：固定 Token 宽度列或 `flexGrow` 权重列 |
+| `settings`（开发版） | 顶栏（`TOOLBAR` 标题/副标题/操作）+ `AUTO` 滚动分组卡片与键值行（空态居中）+ 可选底栏 |
+| `browser`（开发版） | 顶栏 + `OreTabs` / `SEARCH` `OreTextField` 筛选条 + `AUTO` 滚动目录/空态切换 + 底栏 |
+| `dialog`（开发版） | 居中定宽卡片（`DialogSize.COMPACT`=`MODAL_W_SM` / `STANDARD`=`MODAL_W_MD`）+ 标题栏 + `AUTO` 滚动正文 + 右对齐操作栏 |
 
 API：
 
@@ -82,6 +85,10 @@ PageLayout.singlePage(context, List.of(Section.of("Section", content)));
 PageLayout.columns(context, List.of(
         ColumnSpec.flex(left, 2),
         ColumnSpec.fixed(right, SizeToken.TAB_STRIP_WIDTH)));
+// 开发版新增：
+PageLayout.settings(context, SettingsSpec.of("设置", groups));
+PageLayout.browser(context, BrowserSpec.of("目录", categories, items));
+PageLayout.dialog(context, DialogSpec.of("确认", DialogSize.STANDARD, body, actions));
 ```
 
 `NavSpec` / `SidebarSpec` / `Section` / `ColumnSpec` / `NavItem` / `SidebarItem` 都是 typed records；宽度走 `SizeToken`，比例走 `int`。
