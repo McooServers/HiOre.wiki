@@ -193,3 +193,8 @@ OreGuiScale.setOverride(2);
 开发示例支持 `<input id="name" v-model="name" />` 和 `<toggle id="enabled" v-model="enabled" />`。在 TypeScript 的 script setup 中用 `const name = ref('')` 和 `const enabled = ref(true)` 声明，ref 从 vue 具名导入。仅支持直接绑定变量，暂不支持修饰符和对象路径。需要自定义处理时可沿用 :value 搭配 @input 或 @change，同一控件只能选一种写法。
 
 开发示例的按钮支持布尔绑定 `:disabled="!name.trim()"`。名称为空或只有空格时，保存按钮禁用，Tab 跳过该按钮。省略绑定时按钮默认可用。
+
+开发探针另已验证：
+- **源码定位与离线诊断**：运行时日志 `hiore.layout/1` 与纯离线命令 `./gradlew :hiore-official-example:hioreValidate -PhioreVueProbe=true -PhioreVueSfc=true`（输出 `hiore.validate/1`，无需启动 Minecraft）共用 `VueLayoutInspector`，覆盖零尺寸、越界、兄弟重叠、命中遮挡、文本截断、光标越界/滚动、WCAG 对比度、焦点不可达与滚动死区，定位至 `.vue` 文件行列；`verifyHioreValidate` 自证反例与正常样本。
+- **输入框裁剪与选区**：开发版 `OreTextField` 支持内容区水平裁剪、光标跟随、鼠标拖拽与键盘选区，并与托管 `EditBox` 双向同步选区锚点。
+- **聚合页原型与同题对照**：`-PhioreVueHub=true` 可运行 `ModHub.vue` 增量渲染探针驱动真实 `HiOreModCatalog`（支持收藏原位复用置顶、Tab 与搜索筛选、空状态）；`./gradlew :hiore-official-example:compareHub -PhioreVueProbe=true -PhioreVueSfc=true` 可离线对照 Java `ToolHubScene` 与 Vue `ModHub.vue` 的源码行数、节点复用、性能与诊断结果。以上仍仅限开发探针，常规发布包不包含 Vue 或 GraalJS。
