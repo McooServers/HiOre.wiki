@@ -188,7 +188,7 @@ OreGuiScale.setOverride(2);
 
 在已配置编译依赖的开发工作区，给 Vue 表单探针追加 `-PhioreVueLive=true` 可监听 Preset.vue。支持增删、重排控件和切换分组方向。为 input 和 toggle 指定唯一且稳定的静态 id，刷新时按相同类型和 id 恢复输入值与开关状态。其他 Vue 状态重新初始化。模板编译错误保留原页面，日志输出 JSON。
 
-在开发示例的 `<form theme="modern">` 中可将主题改为 `ore` 或 `soft`，省略时使用 `modern`。仅接受静态主题名。使用 `node hiore-official-example/src/vueProbe/compile-sfc.cjs --diagnose` 可在配置好 Vue 编译依赖的工作区读取主题、控件和源码位置，无需运行页面脚本。客户端日志的 `hiore.live/1` 记录刷新状态和生效版本。
+在开发示例的 `<form theme="modern">` 中可将主题改为 `ore` 或 `soft`，省略时使用 `modern`。仅接受静态主题名。使用 `node tools/hiore-vue/compile-sfc.cjs --diagnose` 可在配置好 Vue 编译依赖的工作区读取主题、控件和源码位置，无需运行页面脚本。客户端日志的 `hiore.live/1` 记录刷新状态和生效版本。
 
 开发示例支持 `<input id="name" v-model="name" />` 和 `<toggle id="enabled" v-model="enabled" />`。在 TypeScript 的 script setup 中用 `const name = ref('')` 和 `const enabled = ref(true)` 声明，ref 从 vue 具名导入。仅支持直接绑定变量，暂不支持修饰符和对象路径。需要自定义处理时可沿用 :value 搭配 @input 或 @change，同一控件只能选一种写法。
 
@@ -196,5 +196,6 @@ OreGuiScale.setOverride(2);
 
 开发探针另已验证：
 - **源码定位与离线诊断**：运行时日志 `hiore.layout/1` 与纯离线命令 `./gradlew :hiore-official-example:hioreValidate -PhioreVueProbe=true -PhioreVueSfc=true`（输出 `hiore.validate/1`，无需启动 Minecraft）共用 `VueLayoutInspector`，覆盖零尺寸、越界、兄弟重叠、命中遮挡、文本截断、光标越界/滚动、WCAG 对比度、焦点不可达与滚动死区，定位至 `.vue` 文件行列；`verifyHioreValidate` 自证反例与正常样本。
-- **输入框裁剪与选区**：开发版 `OreTextField` 支持内容区水平裁剪、光标跟随、鼠标拖拽与键盘选区，并与托管 `EditBox` 双向同步选区锚点。
+- **输入框裁剪与选区**：开发版 `OreTextField` 支持内容区水平裁剪、光标跟随、鼠标拖拽与键盘选区，并与托管 `EditBox` 双向同步选区锚点；补充 32 步 `Ctrl+Z` 撤销与光标位置恢复（组合态 preedit 期间不拦截）。
+- **构建期 AOT 工具链与通用预览（开发版）**：`hiore-schema.json`、`compile-sfc.cjs` 与 `compile-java.cjs` 已抽离至 `tools/hiore-vue/`（经 `gradle/hiore-vue.gradle` 复用）；`hioreValidate` 新增强制 AOT 编译与纯 `hiore-components` `javac -Xlint:all -Werror` 门禁；`:hiore-official-example:hiorePreview` 支持零 GraalJS 预览任意受限 `.vue`（`F6` 循环切换 `Ore`/`Modern`/`Soft`，主菜单 `F9` 重开）。常规发布包仍保持零 Vue/GraalJS 依赖，已发布基线仍为 `26.56.79+26.2`。
 - **聚合页原型与同题对照**：`-PhioreVueHub=true` 可运行 `ModHub.vue` 增量渲染探针驱动真实 `HiOreModCatalog`（支持收藏原位复用置顶、Tab 与搜索筛选、空状态）；`./gradlew :hiore-official-example:compareHub -PhioreVueProbe=true -PhioreVueSfc=true` 可离线对照 Java `ToolHubScene` 与 Vue `ModHub.vue` 的源码行数、节点复用、性能与诊断结果。以上仍仅限开发探针，常规发布包不包含 Vue 或 GraalJS。

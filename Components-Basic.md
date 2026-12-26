@@ -134,6 +134,7 @@ var scene = SceneBuilder.create(SceneSize.MEDIUM).theme(theme)
 
 - `CHECKBOX_MULTI`：复选；`RADIO_SINGLE`：单选。
 - 选中态使用内置 DOT 点阵；不要再用额外图标模拟。
+- 开发版新增 `setOnChanged(Consumer<Boolean>)` 交互回调；程序化 `setSelected(boolean)` 保持静默不触发。
 
 ### OreSlider
 
@@ -168,7 +169,7 @@ var scene = SceneBuilder.create(SceneSize.MEDIUM).theme(theme)
 
 - `InputValidation`：`TEXT`、`INT`、`FLOAT`、`SEARCH`。
 - 自 26.56.79 起通过 `HiOreHost.mount(screen, scene)` 为 `SceneBuilder.textField` 的 TEXT、SEARCH 字段分别创建原版 `EditBox`。原版处理预编辑和提交，组件同步文本与光标。失焦或卸载时，若先前的宿主控件仍在 Screen 中则恢复其焦点。INT、FLOAT 保留本地校验。HUD 仅展示。
-- 开发版已补充长文本内容区水平裁剪与光标跟随滚动、鼠标点击定位/拖拽选区与键盘 `Shift` 扩展 / `Ctrl+A` / 选区复制与替换（无选区 `Ctrl+C` 保持复制全文），`MODERN`/`SOFT` 主题同步提供对应 `ColorRole.SELECTION` 高亮。
+- 开发版已补充长文本内容区水平裁剪与光标跟随滚动、鼠标点击定位/拖拽选区、键盘 `Shift` 扩展 / `Ctrl+A` / 选区复制与替换（无选区 `Ctrl+C` 保持复制全文），以及托管 `EditBox` 路径下的 32 步 `Ctrl+Z` 撤销与光标位置恢复（组合态 preedit 期间不拦截），`MODERN`/`SOFT` 主题同步提供对应 `ColorRole.SELECTION` 高亮。
 - 只会绘制 HiOre 外观；不要自行创建原版输入框绕过主题。
 
 ### OreSpinner
